@@ -12,9 +12,9 @@
 
 <style>
 
-/* =========================
+/* =================================
    CONFIGURACIÓN GENERAL
-========================= */
+================================= */
 
 * {
     margin: 0;
@@ -23,61 +23,71 @@
 }
 
 html {
+    min-height: 100%;
+    background: #080808;
     scroll-behavior: smooth;
 }
 
 body {
+    min-height: 100vh;
     margin: 0;
-    background: #fff;
+    padding: 0;
+    background: white;
     color: #202020;
     font-family: 'Poppins', sans-serif;
 
-    /* Marco exterior */
     border: 3px solid #7a1f1f;
-    min-height: 100vh;
+    box-sizing: border-box;
+
     position: relative;
 }
 
-/* Marco dorado interior */
+/* MARCO DORADO */
+
 body::before {
     content: "";
     position: fixed;
-    inset: 6px;
+    inset: 5px;
     border: 1px solid #c7b27a;
     pointer-events: none;
     z-index: 2000;
 }
 
-/* =========================
+/* =================================
    NAVEGACIÓN
-========================= */
+================================= */
 
 nav {
     position: fixed;
     top: 3px;
     left: 3px;
     right: 3px;
-    min-height: 58px;
+
+    min-height: 60px;
 
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 5px;
 
     background: #111;
     padding: 12px 15px;
 
     z-index: 1000;
+
     box-shadow: 0 3px 12px rgba(0,0,0,.15);
 }
 
 nav a {
     color: white;
     text-decoration: none;
+
     font-size: 13px;
     font-weight: 600;
-    padding: 8px 12px;
+
+    padding: 9px 12px;
+
     transition: .25s ease;
 }
 
@@ -85,23 +95,28 @@ nav a:hover {
     color: #c7b27a;
 }
 
-/* =========================
+/* =================================
    CONTENIDO DE LA NOTICIA
-========================= */
+================================= */
 
 .noticia-pagina {
     max-width: 1000px;
-    margin: auto;
-    padding: 125px 30px 85px;
+    margin: 0 auto;
+
+    padding: 130px 30px 85px;
 }
 
 .noticia-volver {
     display: inline-block;
+
     color: #8b3030;
     text-decoration: none;
+
     font-size: 14px;
     font-weight: 600;
+
     margin-bottom: 25px;
+
     transition: .2s ease;
 }
 
@@ -111,51 +126,80 @@ nav a:hover {
 }
 
 .noticia-articulo {
-    background: #fff;
+    background: white;
+
     padding: 50px;
+
     border: 1px solid #e8e8e8;
     border-radius: 12px;
+
     box-shadow: 0 8px 30px rgba(0,0,0,.055);
 }
 
+/* CATEGORÍA */
+
 .noticia-etiqueta {
     display: inline-block;
+
     color: #8b3030;
+
     font-size: 12px;
     font-weight: 700;
+
     letter-spacing: 1.5px;
     text-transform: uppercase;
+
     margin-bottom: 12px;
 }
 
+/* TÍTULO */
+
 .noticia-articulo h1 {
     font-family: 'Montserrat', sans-serif;
+
     font-size: 36px;
     line-height: 1.35;
+
     color: #252525;
+
     margin-bottom: 15px;
 }
 
+/* FECHA */
+
 .noticia-fecha {
     color: #999;
+
     font-size: 13px;
+
     margin-bottom: 28px;
 }
 
+/* IMAGEN */
+
 .noticia-portada {
+    display: block;
+
     width: 100%;
     height: 400px;
+
     object-fit: cover;
+
     border-radius: 9px;
+
     margin-bottom: 28px;
-    display: block;
 }
+
+/* TEXTO */
 
 .noticia-articulo p {
     color: #555;
+
     font-size: 16px;
     line-height: 1.9;
+
     margin-bottom: 23px;
+
     text-align: justify;
 }
 
@@ -163,64 +207,90 @@ nav a:hover {
     margin-bottom: 0;
 }
 
-/* =========================
-   PIE DE PÁGINA
-========================= */
+/* =================================
+   FOOTER
+================================= */
 
 footer {
-    width: 100%;
+    display: block;
+
+    position: relative;
+
+    width: calc(100% + 6px);
+
+    margin-left: -3px;
+    margin-bottom: -3px;
+
     background: #080808;
-    color: #fff;
+    color: white;
 
     padding: 50px 7% 25px;
+
     font-size: 14px;
 
-    /* Elimina cualquier separación */
-    margin: 0;
-    display: block;
+    box-sizing: border-box;
 }
+
+/* FILAS */
 
 .footer-linea {
     display: flex;
+
     justify-content: space-between;
     align-items: center;
+
     gap: 25px;
+
     margin-bottom: 20px;
+
     line-height: 1.7;
 }
+
+/* ENLACES */
 
 .footer-linea a {
     color: #00aaff;
     text-decoration: none;
+
     transition: .2s ease;
 }
 
 .footer-linea a:hover {
-    color: #fff;
+    color: white;
     text-decoration: underline;
 }
+
+/* SEPARADOR */
 
 .linea-footer {
     width: 100%;
     height: 1px;
-    background: #fff;
+
+    background: white;
+
     margin: 30px 0;
+
     opacity: .2;
 }
 
+/* COPYRIGHT */
+
 .footer-abajo {
     text-align: center;
+
     margin-top: 30px;
+
     font-size: 12px;
     line-height: 1.8;
+
     color: #888;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* =================================
+   TABLETS
+================================= */
 
-@media (max-width: 800px) {
+@media (max-width: 850px) {
 
     nav {
         gap: 2px;
@@ -240,13 +310,23 @@ footer {
         font-size: 30px;
     }
 
+    footer {
+        padding: 40px 5% 25px;
+    }
+
 }
+
+/* =================================
+   CELULARES
+================================= */
 
 @media (max-width: 600px) {
 
     nav {
         min-height: auto;
         padding: 8px 4px;
+
+        gap: 2px;
     }
 
     nav a {
@@ -283,7 +363,9 @@ footer {
     .footer-linea {
         flex-direction: column;
         align-items: flex-start;
+
         gap: 7px;
+
         margin-bottom: 22px;
     }
 
@@ -298,24 +380,32 @@ footer {
 
 <body>
 
-<!-- =========================
+<!-- =================================
      BARRA DE NAVEGACIÓN
-========================= -->
+================================= -->
 
 <nav>
+
     <a href="/">Inicio</a>
+
     <a href="/Nosotros/">Nosotros</a>
+
     <a href="/historia/">Historia</a>
+
     <a href="/noticias/">Noticias</a>
+
     <a href="/Donaciones/">Donaciones</a>
+
     <a href="/Productos/">Productos</a>
+
     <a href="/Soporte tecnico/">Soporte técnico</a>
+
 </nav>
 
 
-<!-- =========================
+<!-- =================================
      NOTICIA COMPLETA
-========================= -->
+================================= -->
 
 <main class="noticia-pagina">
 
@@ -325,7 +415,9 @@ footer {
 
     <article class="noticia-articulo">
 
-        <span class="noticia-etiqueta">Comunidad</span>
+        <span class="noticia-etiqueta">
+            Comunidad
+        </span>
 
         <h1>
             Junta de Vecinos presenta proyecto para mejorar el cuidado del agua
@@ -370,34 +462,61 @@ footer {
 </main>
 
 
-<!-- =========================
-     FOOTER
-========================= -->
+<!-- =================================
+     PIE DE PÁGINA
+================================= -->
 
 <footer>
 
     <div class="footer-linea">
-        <span>Junta de vecinos lican ray comuna 1997</span>
-        <span>74.527.700-4</span>
-    </div>
 
-    <div class="footer-linea">
-        <span>cacique millañanco 315</span>
-        <span>Contacto: junta2023vecinos.licanraycomuna@gmail.com</span>
-    </div>
-
-    <div class="footer-linea">
-        <span>+56 9 9226 3238</span>
         <span>
-            <a href="/Productos/">Certificado de residencia</a>
+            Junta de vecinos lican ray comuna 1997
         </span>
+
+        <span>
+            74.527.700-4
+        </span>
+
     </div>
+
+
+    <div class="footer-linea">
+
+        <span>
+            cacique millañanco 315
+        </span>
+
+        <span>
+            Contacto: junta2023vecinos.licanraycomuna@gmail.com
+        </span>
+
+    </div>
+
+
+    <div class="footer-linea">
+
+        <span>
+            +56 9 9226 3238
+        </span>
+
+        <span>
+            <a href="/Productos/">
+                Certificado de residencia
+            </a>
+        </span>
+
+    </div>
+
 
     <div class="linea-footer"></div>
 
+
     <div class="footer-abajo">
+
         © 2026 Junta de Vecinos Lican Ray Comuna 1997 —
         Ley N° 19.418. Todos los derechos reservados.
+
     </div>
 
 </footer>
