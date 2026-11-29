@@ -3,174 +3,382 @@
 <html lang="es">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Proyecto para mejorar el cuidado del agua | Junta de Vecinos Lican Ray</title>
+<title>Proyecto para mejorar el cuidado del agua | Junta de Vecinos Lican Ray</title>
 
-  <style>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
 
-    * {
-      box-sizing: border-box;
+<style>
+
+/* ============================= */
+/* GENERAL */
+/* ============================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 15px;
+    min-height: calc(100vh - 30px);
+    border: 3px solid #7a1f1f;
+    background: white;
+    color: #202020;
+    font-family: 'Poppins', sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    border: 1px solid #c7b27a;
+    pointer-events: none;
+    z-index: 2000;
+}
+
+/* ============================= */
+/* BARRA DE NAVEGACIÓN */
+/* ============================= */
+
+nav {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    background: #111;
+    padding: 17px 10px;
+    text-align: center;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.15);
+}
+
+nav a {
+    display: inline-block;
+    color: white;
+    margin: 0 13px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: color .25s ease;
+}
+
+nav a:hover {
+    color: #c7b27a;
+}
+
+/* ============================= */
+/* CONTENIDO DE LA NOTICIA */
+/* ============================= */
+
+.noticia-pagina {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 130px 25px 80px;
+}
+
+.noticia-volver {
+    display: inline-block;
+    color: #8b3030;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 30px;
+    transition: transform .2s ease;
+}
+
+.noticia-volver:hover {
+    text-decoration: underline;
+    transform: translateX(-4px);
+}
+
+.noticia-articulo {
+    background: #fff;
+    padding: 45px;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+.noticia-etiqueta {
+    display: inline-block;
+    color: #8b3030;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.noticia-articulo h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 35px;
+    line-height: 1.35;
+    color: #252525;
+    margin: 15px 0;
+}
+
+.noticia-fecha {
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.noticia-portada {
+    width: 100%;
+    max-height: 430px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin-bottom: 25px;
+}
+
+.noticia-articulo p {
+    color: #555;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+    text-align: justify;
+}
+
+/* ============================= */
+/* FOOTER */
+/* ============================= */
+
+footer {
+    background: black;
+    color: white;
+    width: 100%;
+    padding: 50px 80px;
+    font-size: 15px;
+}
+
+.footer-linea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 18px;
+}
+
+.footer-linea a {
+    color: #00aaff;
+    text-decoration: none;
+}
+
+.footer-linea a:hover {
+    text-decoration: underline;
+}
+
+.linea-footer {
+    width: 100%;
+    height: 1px;
+    background: white;
+    margin: 30px 0;
+    opacity: 0.3;
+}
+
+.footer-abajo {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 12px;
+    color: #888;
+}
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 850px) {
+
+    nav {
+        padding: 12px 5px;
     }
 
-    body {
-      margin: 0;
-      background: #f7f7f7;
-      color: #292929;
-      font-family: 'Poppins', Arial, sans-serif;
-    }
-
-    .noticia-pagina {
-      max-width: 900px;
-      margin: 60px auto;
-      padding: 0 25px;
-    }
-
-    .noticia-volver {
-      display: inline-block;
-      color: #8b3030;
-      text-decoration: none;
-      font-weight: 600;
-      margin-bottom: 30px;
-    }
-
-    .noticia-volver:hover {
-      text-decoration: underline;
-    }
-
-    .noticia-articulo {
-      background: white;
-      padding: 45px;
-      border-radius: 12px;
-      border: 1px solid #e8e8e8;
-    }
-
-    .noticia-etiqueta {
-      color: #8b3030;
-      font-size: 12px;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .noticia-articulo h1 {
-      font-size: 34px;
-      line-height: 1.3;
-      margin: 15px 0;
-    }
-
-    .noticia-fecha {
-      color: #999;
-      font-size: 13px;
-      margin-bottom: 25px;
-    }
-
-    .noticia-portada {
-      width: 100%;
-      max-height: 420px;
-      object-fit: cover;
-      border-radius: 9px;
-      margin-bottom: 25px;
-    }
-
-    .noticia-articulo p {
-      color: #555;
-      font-size: 16px;
-      line-height: 1.9;
-      margin-bottom: 20px;
-      text-align: justify;
+    nav a {
+        margin: 5px 8px;
+        font-size: 12px;
     }
 
     footer {
-      background: #202020;
-      color: white;
-      padding: 25px;
-      text-align: center;
-      font-size: 13px;
+        padding: 40px 25px;
     }
 
-    @media(max-width: 600px) {
+}
 
-      .noticia-pagina {
-        margin: 30px auto;
-        padding: 0 15px;
-      }
+@media (max-width: 600px) {
 
-      .noticia-articulo {
+    body {
+        margin: 8px;
+    }
+
+    nav {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        padding: 10px 5px;
+    }
+
+    nav a {
+        margin: 5px 7px;
+        font-size: 11px;
+    }
+
+    .noticia-pagina {
+        padding: 145px 12px 50px;
+    }
+
+    .noticia-articulo {
         padding: 23px;
-      }
-
-      .noticia-articulo h1 {
-        font-size: 26px;
-      }
-
     }
 
-  </style>
+    .noticia-articulo h1 {
+        font-size: 26px;
+    }
 
+    .noticia-articulo p {
+        font-size: 14px;
+        text-align: left;
+    }
+
+    .noticia-portada {
+        max-height: 250px;
+    }
+
+    footer {
+        padding: 35px 20px;
+        font-size: 12px;
+    }
+
+    .footer-linea {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        margin-bottom: 20px;
+    }
+
+    .footer-abajo {
+        line-height: 1.8;
+    }
+
+}
+
+</style>
 </head>
 
 <body>
 
-  <main class="noticia-pagina">
+<!-- ============================= -->
+<!-- BARRA DE NAVEGACIÓN -->
+<!-- ============================= -->
 
-    <a href="index.html#noticias" class="noticia-volver">
-      ← Volver a noticias
+<nav>
+
+    <a href="/">Inicio</a>
+    <a href="/Nosotros/">Nosotros</a>
+    <a href="/historia/">Historia</a>
+    <a href="/noticias/">Noticias</a>
+    <a href="/Donaciones/">Donaciones</a>
+    <a href="/Productos/">Productos</a>
+    <a href="/Soporte tecnico/">Soporte técnico</a>
+
+</nav>
+
+
+<!-- ============================= -->
+<!-- NOTICIA COMPLETA -->
+<!-- ============================= -->
+
+<main class="noticia-pagina">
+
+    <a href="/noticias/" class="noticia-volver">
+        ← Volver a noticias
     </a>
 
     <article class="noticia-articulo">
 
-      <span class="noticia-etiqueta">Comunidad</span>
+        <span class="noticia-etiqueta">Comunidad</span>
 
-      <h1>
-        Junta de Vecinos presenta proyecto para mejorar el cuidado del agua
-      </h1>
+        <h1>
+            Junta de Vecinos presenta proyecto para mejorar el cuidado del agua
+        </h1>
 
-      <div class="noticia-fecha">
-        28 de noviembre de 2026
-      </div>
+        <div class="noticia-fecha">
+            28 de noviembre de 2026
+        </div>
 
-      <img
-        class="noticia-portada"
-        src="https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?auto=format&fit=crop&w=1200&q=85"
-        alt="Agua y naturaleza"
-      >
+        <img
+            class="noticia-portada"
+            src="https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?auto=format&fit=crop&w=1200&q=85"
+            alt="Agua y naturaleza"
+        >
 
-      <p>
-        La Junta de Vecinos de Lican Ray trabaja en un proyecto para adquirir
-        un medidor de pH y oxigenación del agua. Esta herramienta permitirá
-        obtener información útil para apoyar el cuidado y la protección
-        del entorno natural de nuestra comunidad.
-      </p>
+        <p>
+            La Junta de Vecinos de Lican Ray trabaja en un proyecto para adquirir
+            un medidor de pH y oxigenación del agua. Esta herramienta permitirá
+            obtener información útil para apoyar el cuidado y la protección del
+            entorno natural de nuestra comunidad.
+        </p>
 
-      <p>
-        La iniciativa forma parte de los esfuerzos de la organización por
-        promover el bienestar de los vecinos y el cuidado de los recursos
-        naturales de Lican Ray.
-      </p>
+        <p>
+            La iniciativa forma parte de los esfuerzos de la organización por
+            promover el bienestar de los vecinos y el cuidado de los recursos
+            naturales de Lican Ray.
+        </p>
 
-      <p>
-        Mediante este proyecto se busca contar con instrumentos que permitan
-        conocer mejor las condiciones del agua y contribuir a futuras
-        iniciativas de protección ambiental.
-      </p>
+        <p>
+            Mediante este proyecto se busca contar con instrumentos que permitan
+            conocer mejor las condiciones del agua y contribuir a futuras
+            iniciativas de protección ambiental.
+        </p>
 
-      <p>
-        La Junta de Vecinos continuará trabajando en proyectos que beneficien
-        a la comunidad y promuevan el cuidado de nuestro entorno.
-      </p>
+        <p>
+            La Junta de Vecinos continuará trabajando en proyectos que beneficien
+            a la comunidad y promuevan el cuidado de nuestro entorno.
+        </p>
 
     </article>
 
-  </main>
+</main>
 
-  <footer>
-    © 2026 Junta de Vecinos Lican Ray Comuna 1997
-    <br>
-    Todos los derechos reservados.
-  </footer>
+
+<!-- ============================= -->
+<!-- FOOTER -->
+<!-- ============================= -->
+
+<footer>
+
+    <div class="footer-linea">
+        <span>Junta de vecinos lican ray comuna 1997</span>
+        <span>74.527.700-4</span>
+    </div>
+
+    <div class="footer-linea">
+        <span>cacique millañanco 315</span>
+        <span>Contacto: junta2023vecinos.licanraycomuna@gmail.com</span>
+    </div>
+
+    <div class="footer-linea">
+        <span>+56 9 9226 3238</span>
+        <span>
+            <a href="/Productos/">Certificado de residencia</a>
+        </span>
+    </div>
+
+    <div class="linea-footer"></div>
+
+    <div class="footer-abajo">
+        © 2026 Junta de Vecinos Lican Ray Comuna 1997 —
+        Ley N° 19.418. Todos los derechos reservados.
+    </div>
+
+</footer>
 
 </body>
 </html>
-
