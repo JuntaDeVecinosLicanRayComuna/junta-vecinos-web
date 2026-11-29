@@ -29,66 +29,39 @@ html {
 }
 
 body {
-    min-height: 100vh;
     margin: 0;
-    padding: 0;
     background: white;
-    color: #202020;
+    color: black;
     font-family: 'Poppins', sans-serif;
-
-    border: 3px solid #7a1f1f;
-    box-sizing: border-box;
-
-    position: relative;
 }
 
-/* MARCO DORADO */
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 5px;
-    border: 1px solid #c7b27a;
-    pointer-events: none;
-    z-index: 2000;
-}
-
-/* =================================
-   NAVEGACIÓN
-================================= */
-
+/* NAV */
 nav {
-    position: fixed;
-    top: 3px;
-    left: 3px;
-    right: 3px;
-
-    min-height: 60px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 5px;
-
     background: #111;
-    padding: 12px 15px;
-
-    z-index: 1000;
-
-    box-shadow: 0 3px 12px rgba(0,0,0,.15);
+    padding: 15px;
+    text-align: center;
 }
 
 nav a {
     color: white;
+    margin: 0 15px;
     text-decoration: none;
-
-    font-size: 13px;
     font-weight: 600;
+}
 
-    padding: 9px 12px;
-
-    transition: .25s ease;
+nav a:hover {
+    color: #7a1f1f;
+}
+/* NAV FIJO */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #111;
+    padding: 15px;
+    text-align: center;
+    z-index: 1000; /* para que quede arriba de todo */
 }
 
 nav a:hover {
