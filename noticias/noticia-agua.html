@@ -12,11 +12,13 @@
 
 <style>
 
-/* ============================= */
-/* GENERAL */
-/* ============================= */
+/* =========================
+   CONFIGURACIÓN GENERAL
+========================= */
 
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
@@ -25,87 +27,95 @@ html {
 }
 
 body {
-    margin: 15px;
-    min-height: calc(100vh - 30px);
-    border: 3px solid #7a1f1f;
-    background: white;
+    margin: 0;
+    background: #fff;
     color: #202020;
     font-family: 'Poppins', sans-serif;
+
+    /* Marco exterior */
+    border: 3px solid #7a1f1f;
+    min-height: 100vh;
+    position: relative;
 }
 
+/* Marco dorado interior */
 body::before {
     content: "";
     position: fixed;
-    top: 8px;
-    left: 8px;
-    right: 8px;
-    bottom: 8px;
+    inset: 6px;
     border: 1px solid #c7b27a;
     pointer-events: none;
     z-index: 2000;
 }
 
-/* ============================= */
-/* BARRA DE NAVEGACIÓN */
-/* ============================= */
+/* =========================
+   NAVEGACIÓN
+========================= */
 
 nav {
     position: fixed;
-    top: 15px;
-    left: 15px;
-    right: 15px;
+    top: 3px;
+    left: 3px;
+    right: 3px;
+    min-height: 58px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
     background: #111;
-    padding: 17px 10px;
-    text-align: center;
+    padding: 12px 15px;
+
     z-index: 1000;
-    box-shadow: 0 2px 15px rgba(0,0,0,0.15);
+    box-shadow: 0 3px 12px rgba(0,0,0,.15);
 }
 
 nav a {
-    display: inline-block;
     color: white;
-    margin: 0 13px;
     text-decoration: none;
+    font-size: 13px;
     font-weight: 600;
-    font-size: 14px;
-    transition: color .25s ease;
+    padding: 8px 12px;
+    transition: .25s ease;
 }
 
 nav a:hover {
     color: #c7b27a;
 }
 
-/* ============================= */
-/* CONTENIDO DE LA NOTICIA */
-/* ============================= */
+/* =========================
+   CONTENIDO DE LA NOTICIA
+========================= */
 
 .noticia-pagina {
-    max-width: 950px;
-    margin: 0 auto;
-    padding: 130px 25px 80px;
+    max-width: 1000px;
+    margin: auto;
+    padding: 125px 30px 85px;
 }
 
 .noticia-volver {
     display: inline-block;
     color: #8b3030;
     text-decoration: none;
-    font-weight: 600;
     font-size: 14px;
-    margin-bottom: 30px;
-    transition: transform .2s ease;
+    font-weight: 600;
+    margin-bottom: 25px;
+    transition: .2s ease;
 }
 
 .noticia-volver:hover {
-    text-decoration: underline;
     transform: translateX(-4px);
+    text-decoration: underline;
 }
 
 .noticia-articulo {
     background: #fff;
-    padding: 45px;
-    border: 1px solid #e5e5e5;
+    padding: 50px;
+    border: 1px solid #e8e8e8;
     border-radius: 12px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    box-shadow: 0 8px 30px rgba(0,0,0,.055);
 }
 
 .noticia-etiqueta {
@@ -115,123 +125,138 @@ nav a:hover {
     font-weight: 700;
     letter-spacing: 1.5px;
     text-transform: uppercase;
+    margin-bottom: 12px;
 }
 
 .noticia-articulo h1 {
     font-family: 'Montserrat', sans-serif;
-    font-size: 35px;
+    font-size: 36px;
     line-height: 1.35;
     color: #252525;
-    margin: 15px 0;
+    margin-bottom: 15px;
 }
 
 .noticia-fecha {
     color: #999;
     font-size: 13px;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
 }
 
 .noticia-portada {
     width: 100%;
-    max-height: 430px;
+    height: 400px;
     object-fit: cover;
     border-radius: 9px;
-    margin-bottom: 25px;
+    margin-bottom: 28px;
+    display: block;
 }
 
 .noticia-articulo p {
     color: #555;
     font-size: 16px;
     line-height: 1.9;
-    margin-bottom: 22px;
+    margin-bottom: 23px;
     text-align: justify;
 }
 
-/* ============================= */
-/* FOOTER */
-/* ============================= */
+.noticia-articulo p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================
+   PIE DE PÁGINA
+========================= */
 
 footer {
-    background: black;
-    color: white;
     width: 100%;
-    padding: 50px 80px;
-    font-size: 15px;
+    background: #080808;
+    color: #fff;
+
+    padding: 50px 7% 25px;
+    font-size: 14px;
+
+    /* Elimina cualquier separación */
+    margin: 0;
+    display: block;
 }
 
 .footer-linea {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
-    margin-bottom: 18px;
+    gap: 25px;
+    margin-bottom: 20px;
+    line-height: 1.7;
 }
 
 .footer-linea a {
     color: #00aaff;
     text-decoration: none;
+    transition: .2s ease;
 }
 
 .footer-linea a:hover {
+    color: #fff;
     text-decoration: underline;
 }
 
 .linea-footer {
     width: 100%;
     height: 1px;
-    background: white;
+    background: #fff;
     margin: 30px 0;
-    opacity: 0.3;
+    opacity: .2;
 }
 
 .footer-abajo {
     text-align: center;
-    margin-top: 40px;
+    margin-top: 30px;
     font-size: 12px;
+    line-height: 1.8;
     color: #888;
 }
 
-/* ============================= */
-/* RESPONSIVE */
-/* ============================= */
+/* =========================
+   RESPONSIVE
+========================= */
 
-@media (max-width: 850px) {
+@media (max-width: 800px) {
 
     nav {
-        padding: 12px 5px;
+        gap: 2px;
+        padding: 10px 5px;
     }
 
     nav a {
-        margin: 5px 8px;
         font-size: 12px;
+        padding: 7px 8px;
     }
 
-    footer {
-        padding: 40px 25px;
+    .noticia-articulo {
+        padding: 35px;
+    }
+
+    .noticia-articulo h1 {
+        font-size: 30px;
     }
 
 }
 
 @media (max-width: 600px) {
 
-    body {
-        margin: 8px;
-    }
-
     nav {
-        top: 8px;
-        left: 8px;
-        right: 8px;
-        padding: 10px 5px;
+        min-height: auto;
+        padding: 8px 4px;
     }
 
     nav a {
-        margin: 5px 7px;
-        font-size: 11px;
+        font-size: 10px;
+        padding: 6px;
+        margin: 1px;
     }
 
     .noticia-pagina {
-        padding: 145px 12px 50px;
+        padding: 145px 13px 50px;
     }
 
     .noticia-articulo {
@@ -239,7 +264,7 @@ footer {
     }
 
     .noticia-articulo h1 {
-        font-size: 26px;
+        font-size: 25px;
     }
 
     .noticia-articulo p {
@@ -248,23 +273,22 @@ footer {
     }
 
     .noticia-portada {
-        max-height: 250px;
+        height: 230px;
     }
 
     footer {
-        padding: 35px 20px;
-        font-size: 12px;
+        padding: 35px 22px 20px;
     }
 
     .footer-linea {
         flex-direction: column;
         align-items: flex-start;
-        gap: 8px;
-        margin-bottom: 20px;
+        gap: 7px;
+        margin-bottom: 22px;
     }
 
     .footer-abajo {
-        line-height: 1.8;
+        font-size: 11px;
     }
 
 }
@@ -274,12 +298,11 @@ footer {
 
 <body>
 
-<!-- ============================= -->
-<!-- BARRA DE NAVEGACIÓN -->
-<!-- ============================= -->
+<!-- =========================
+     BARRA DE NAVEGACIÓN
+========================= -->
 
 <nav>
-
     <a href="/">Inicio</a>
     <a href="/Nosotros/">Nosotros</a>
     <a href="/historia/">Historia</a>
@@ -287,13 +310,12 @@ footer {
     <a href="/Donaciones/">Donaciones</a>
     <a href="/Productos/">Productos</a>
     <a href="/Soporte tecnico/">Soporte técnico</a>
-
 </nav>
 
 
-<!-- ============================= -->
-<!-- NOTICIA COMPLETA -->
-<!-- ============================= -->
+<!-- =========================
+     NOTICIA COMPLETA
+========================= -->
 
 <main class="noticia-pagina">
 
@@ -348,9 +370,9 @@ footer {
 </main>
 
 
-<!-- ============================= -->
-<!-- FOOTER -->
-<!-- ============================= -->
+<!-- =========================
+     FOOTER
+========================= -->
 
 <footer>
 
