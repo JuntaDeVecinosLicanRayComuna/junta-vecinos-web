@@ -252,6 +252,278 @@ footer {
     font-size: 14px;
 }
 
+   
+<!-- SECCIÓN VECINOS DEL MUNDO -->
+<section class="vecinos-mundo">
+
+    <div class="vecinos-contenido">
+
+        <h2>VECINOS DEL MUNDO, AYÚDENOS A PROTEGER NUESTRO LAGO</h2>
+
+        <p class="vecinos-descripcion">
+            El cuidado del Lago Calafquén es responsabilidad de todos.
+            Invitamos a personas de todo el mundo a sumarse a esta iniciativa.
+        </p>
+
+        <div class="idiomas-botones">
+
+            <div class="idioma">
+                <h3>ENGLISH</h3>
+                <button class="btn-idioma ingles" onclick="mostrarMensaje('ingles')">
+                    ENGLISH
+                </button>
+            </div>
+
+            <div class="idioma">
+                <h3>ESPAÑOL</h3>
+                <button class="btn-idioma espanol" onclick="mostrarMensaje('espanol')">
+                    ESPAÑOL
+                </button>
+            </div>
+
+            <div class="idioma">
+                <h3>中文</h3>
+                <button class="btn-idioma chino" onclick="mostrarMensaje('chino')">
+                    中文
+                </button>
+            </div>
+
+            <div class="idioma">
+                <h3>ITALIANO</h3>
+                <button class="btn-idioma italiano" onclick="mostrarMensaje('italiano')">
+                    ITALIANO
+                </button>
+            </div>
+
+        </div>
+
+        <div id="mensaje-idioma" class="mensaje-idioma">
+            <p>
+                Seleccione su idioma para conocer nuestra campaña y ayudar
+                a proteger el Lago Calafquén.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+
+.vecinos-mundo {
+    width: 100%;
+    padding: 85px 25px;
+    background: linear-gradient(135deg, #102c38, #174b58, #102c38);
+    color: white;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.vecinos-contenido {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.vecinos-mundo h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(25px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0 auto 20px;
+    max-width: 950px;
+    letter-spacing: 0.5px;
+}
+
+.vecinos-descripcion {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #dcebef;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.idiomas-botones {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.idioma h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    margin: 0 0 14px;
+    color: white;
+}
+
+.btn-idioma {
+    width: 100%;
+    min-height: 85px;
+    border: none;
+    border-radius: 15px;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.25s, filter 0.25s, box-shadow 0.25s;
+    box-shadow: 0 7px 18px rgba(0,0,0,0.2);
+}
+
+.btn-idioma:hover {
+    transform: translateY(-6px);
+    filter: brightness(1.12);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+.ingles {
+    background: #2878d0;
+}
+
+.espanol {
+    background: #d83b3b;
+}
+
+.chino {
+    background: #e4a817;
+    color: #202020;
+}
+
+.italiano {
+    background: #159653;
+}
+
+.mensaje-idioma {
+    display: none;
+    margin: 40px auto 0;
+    max-width: 850px;
+    padding: 30px;
+    background: rgba(255,255,255,0.11);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 18px;
+    text-align: left;
+    animation: aparecerMensaje 0.35s ease;
+}
+
+.mensaje-idioma p {
+    font-family: 'Poppins', sans-serif;
+    font-size: 17px;
+    line-height: 1.9;
+    margin: 0;
+    color: white;
+}
+
+.mensaje-idioma a {
+    color: #ffdc76;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+@keyframes aparecerMensaje {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 750px) {
+    .idiomas-botones {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px 15px;
+    }
+
+    .vecinos-mundo {
+        padding: 65px 18px;
+    }
+}
+
+@media (max-width: 420px) {
+    .idiomas-botones {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-idioma {
+        min-height: 65px;
+    }
+}
+
+</style>
+
+<script>
+
+function mostrarMensaje(idioma) {
+
+    const mensajes = {
+
+        ingles: `
+            <p>
+                Citizens of the world, we invite you to digitally sign our
+                campaign to protect Lake Calafquén. To sign, simply press
+                the "Sign" button above. For more information, please visit
+                the following link:
+                <a href="https://informacion.licanray.cl" target="_blank">
+                    More information
+                </a>
+            </p>
+        `,
+
+        espanol: `
+            <p>
+                Vecinos del mundo, los invitamos a firmar digitalmente por
+                una campaña para proteger nuestro Lago Calafquén. Para firmar,
+                solo tiene que apretar este botón de arriba que dice firmar.
+                Para más información, diríjase al siguiente link:
+                <a href="https://informacion.licanray.cl" target="_blank">
+                    Más información
+                </a>
+            </p>
+        `,
+
+        chino: `
+            <p>
+                世界各地的朋友们，我们诚邀您通过数字签名支持保护卡拉夫肯湖的活动。
+                如需签名，只需点击上方标有“签名”的按钮。
+                如需了解更多信息，请访问以下链接：
+                <a href="https://informacion.licanray.cl" target="_blank">
+                    更多信息
+                </a>
+            </p>
+        `,
+
+        italiano: `
+            <p>
+                Cittadini del mondo, vi invitiamo a firmare digitalmente
+                la nostra campagna per proteggere il Lago Calafquén.
+                Per firmare, basta premere il pulsante qui sopra con la
+                scritta "Firma". Per maggiori informazioni, visitate
+                il seguente link:
+                <a href="https://informacion.licanray.cl" target="_blank">
+                    Maggiori informazioni
+                </a>
+            </p>
+        `
+
+    };
+
+    const caja = document.getElementById("mensaje-idioma");
+
+    caja.innerHTML = mensajes[idioma];
+    caja.style.display = "block";
+
+    caja.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+}
+
+</script>
+
 /* CONTENEDOR FOOTER */
 
 .footer-contenido {
