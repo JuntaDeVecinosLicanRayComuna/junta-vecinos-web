@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,10 +29,8 @@ html {
 body {
     width: 100%;
     min-height: 100vh;
-
     background: #f7f7f7;
     color: #252525;
-
     font-family: 'Poppins', sans-serif;
 }
 
@@ -42,38 +41,26 @@ body {
 nav {
     position: sticky;
     top: 0;
-
     width: 100%;
     min-height: 76px;
-
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-
     gap: 8px;
-
     padding: 12px 4%;
-
     background: #111111;
-
     z-index: 1000;
-
     box-shadow: 0 4px 20px rgba(0,0,0,0.10);
 }
 
 nav a {
     color: #eeeeee;
-
     text-decoration: none;
-
     font-size: 13px;
     font-weight: 600;
-
     padding: 11px 16px;
-
     border-radius: 7px;
-
     transition: all .25s ease;
 }
 
@@ -88,65 +75,45 @@ nav a:hover {
 
 .encabezado {
     width: 100%;
-
     padding: 85px 25px 65px;
-
     text-align: center;
-
     background: white;
 }
 
 .encabezado h1 {
     font-family: 'Montserrat', sans-serif;
-
     font-size: clamp(32px, 4.5vw, 56px);
-
     font-weight: 800;
-
     color: #7a1f1f;
-
     line-height: 1.2;
-
     letter-spacing: -1.5px;
-
     margin-bottom: 18px;
 }
 
 .encabezado p {
     max-width: 700px;
-
     margin: auto;
-
     color: #777777;
-
     font-size: 16px;
     line-height: 1.8;
 }
 
-/* DETALLE DECORATIVO */
-
 .detalle {
     width: 65px;
     height: 4px;
-
     background: #c7b27a;
-
     margin: 25px auto 0;
-
     border-radius: 20px;
 }
 
 /* =================================
-   CONTENEDOR
+   CONTENEDOR PRINCIPAL
 ================================= */
 
 .contenedor {
     width: 100%;
-
     max-width: 1500px;
-
     margin: auto;
-
     padding: 65px 5% 85px;
 }
 
@@ -156,23 +123,18 @@ nav a:hover {
 
 .seccion-titulo {
     text-align: center;
-
     margin-bottom: 45px;
 }
 
 .seccion-titulo h2 {
     font-family: 'Montserrat', sans-serif;
-
     font-size: clamp(27px, 3vw, 36px);
-
     color: #252525;
-
     margin-bottom: 12px;
 }
 
 .seccion-titulo p {
     color: #888888;
-
     font-size: 14px;
 }
 
@@ -182,32 +144,21 @@ nav a:hover {
 
 .bloques {
     display: grid;
-
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
     gap: 25px;
-
     align-items: stretch;
 }
 
 .bloque {
     position: relative;
-
     background: white;
-
     padding: 38px;
-
     border-radius: 13px;
-
     border: 1px solid #eeeeee;
-
     box-shadow: 0 5px 22px rgba(0,0,0,0.045);
-
     color: #555555;
-
     font-size: 16px;
     line-height: 1.9;
-
     text-align: left;
 
     opacity: 0;
@@ -226,89 +177,16 @@ nav a:hover {
 
 .bloque:hover {
     transform: translateY(-5px);
-
     box-shadow: 0 12px 32px rgba(0,0,0,0.09);
 }
-
-/* TARJETA FINAL A TODO EL ANCHO */
 
 .bloque:last-child {
     grid-column: 1 / -1;
 }
 
 /* =================================
-   FOOTER
+   VECINOS DEL MUNDO
 ================================= */
-
-footer {
-    width: 100%;
-
-    background: #111111;
-
-    color: white;
-
-    padding: 55px 7% 25px;
-
-    font-size: 14px;
-}
-
-   
-<!-- SECCIÓN VECINOS DEL MUNDO -->
-<section class="vecinos-mundo">
-
-    <div class="vecinos-contenido">
-
-        <h2>VECINOS DEL MUNDO, AYÚDENOS A PROTEGER NUESTRO LAGO</h2>
-
-        <p class="vecinos-descripcion">
-            El cuidado del Lago Calafquén es responsabilidad de todos.
-            Invitamos a personas de todo el mundo a sumarse a esta iniciativa.
-        </p>
-
-        <div class="idiomas-botones">
-
-            <div class="idioma">
-                <h3>ENGLISH</h3>
-                <button class="btn-idioma ingles" onclick="mostrarMensaje('ingles')">
-                    ENGLISH
-                </button>
-            </div>
-
-            <div class="idioma">
-                <h3>ESPAÑOL</h3>
-                <button class="btn-idioma espanol" onclick="mostrarMensaje('espanol')">
-                    ESPAÑOL
-                </button>
-            </div>
-
-            <div class="idioma">
-                <h3>中文</h3>
-                <button class="btn-idioma chino" onclick="mostrarMensaje('chino')">
-                    中文
-                </button>
-            </div>
-
-            <div class="idioma">
-                <h3>ITALIANO</h3>
-                <button class="btn-idioma italiano" onclick="mostrarMensaje('italiano')">
-                    ITALIANO
-                </button>
-            </div>
-
-        </div>
-
-        <div id="mensaje-idioma" class="mensaje-idioma">
-            <p>
-                Seleccione su idioma para conocer nuestra campaña y ayudar
-                a proteger el Lago Calafquén.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<style>
 
 .vecinos-mundo {
     width: 100%;
@@ -316,7 +194,6 @@ footer {
     background: linear-gradient(135deg, #102c38, #174b58, #102c38);
     color: white;
     text-align: center;
-    box-sizing: border-box;
 }
 
 .vecinos-contenido {
@@ -335,7 +212,6 @@ footer {
 }
 
 .vecinos-descripcion {
-    font-family: 'Poppins', sans-serif;
     font-size: 16px;
     line-height: 1.8;
     color: #dcebef;
@@ -343,9 +219,11 @@ footer {
     margin: 0 auto 45px;
 }
 
+/* BOTONES DE IDIOMAS */
+
 .idiomas-botones {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
     align-items: stretch;
 }
@@ -359,7 +237,7 @@ footer {
 
 .btn-idioma {
     width: 100%;
-    min-height: 85px;
+    min-height: 90px;
     border: none;
     border-radius: 15px;
     color: white;
@@ -367,7 +245,7 @@ footer {
     font-size: 19px;
     font-weight: 800;
     cursor: pointer;
-    transition: transform 0.25s, filter 0.25s, box-shadow 0.25s;
+    transition: transform .25s, filter .25s, box-shadow .25s;
     box-shadow: 0 7px 18px rgba(0,0,0,0.2);
 }
 
@@ -375,6 +253,11 @@ footer {
     transform: translateY(-6px);
     filter: brightness(1.12);
     box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+.btn-idioma:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
 }
 
 .ingles {
@@ -394,6 +277,8 @@ footer {
     background: #159653;
 }
 
+/* MENSAJE TRADUCIDO */
+
 .mensaje-idioma {
     display: none;
     margin: 40px auto 0;
@@ -403,14 +288,16 @@ footer {
     border: 1px solid rgba(255,255,255,0.2);
     border-radius: 18px;
     text-align: left;
-    animation: aparecerMensaje 0.35s ease;
+}
+
+.mensaje-idioma.visible {
+    display: block;
+    animation: aparecerMensaje .35s ease;
 }
 
 .mensaje-idioma p {
-    font-family: 'Poppins', sans-serif;
     font-size: 17px;
     line-height: 1.9;
-    margin: 0;
     color: white;
 }
 
@@ -425,139 +312,44 @@ footer {
         opacity: 0;
         transform: translateY(12px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-@media (max-width: 750px) {
-    .idiomas-botones {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 25px 15px;
-    }
+/* =================================
+   FOOTER
+================================= */
 
-    .vecinos-mundo {
-        padding: 65px 18px;
-    }
+footer {
+    width: 100%;
+    background: #111111;
+    color: white;
+    padding: 55px 7% 25px;
+    font-size: 14px;
 }
-
-@media (max-width: 420px) {
-    .idiomas-botones {
-        grid-template-columns: 1fr;
-    }
-
-    .btn-idioma {
-        min-height: 65px;
-    }
-}
-
-</style>
-
-<script>
-
-function mostrarMensaje(idioma) {
-
-    const mensajes = {
-
-        ingles: `
-            <p>
-                Citizens of the world, we invite you to digitally sign our
-                campaign to protect Lake Calafquén. To sign, simply press
-                the "Sign" button above. For more information, please visit
-                the following link:
-                <a href="https://informacion.licanray.cl" target="_blank">
-                    More information
-                </a>
-            </p>
-        `,
-
-        espanol: `
-            <p>
-                Vecinos del mundo, los invitamos a firmar digitalmente por
-                una campaña para proteger nuestro Lago Calafquén. Para firmar,
-                solo tiene que apretar este botón de arriba que dice firmar.
-                Para más información, diríjase al siguiente link:
-                <a href="https://informacion.licanray.cl" target="_blank">
-                    Más información
-                </a>
-            </p>
-        `,
-
-        chino: `
-            <p>
-                世界各地的朋友们，我们诚邀您通过数字签名支持保护卡拉夫肯湖的活动。
-                如需签名，只需点击上方标有“签名”的按钮。
-                如需了解更多信息，请访问以下链接：
-                <a href="https://informacion.licanray.cl" target="_blank">
-                    更多信息
-                </a>
-            </p>
-        `,
-
-        italiano: `
-            <p>
-                Cittadini del mondo, vi invitiamo a firmare digitalmente
-                la nostra campagna per proteggere il Lago Calafquén.
-                Per firmare, basta premere il pulsante qui sopra con la
-                scritta "Firma". Per maggiori informazioni, visitate
-                il seguente link:
-                <a href="https://informacion.licanray.cl" target="_blank">
-                    Maggiori informazioni
-                </a>
-            </p>
-        `
-
-    };
-
-    const caja = document.getElementById("mensaje-idioma");
-
-    caja.innerHTML = mensajes[idioma];
-    caja.style.display = "block";
-
-    caja.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-    });
-
-}
-
-</script>
-
-/* CONTENEDOR FOOTER */
 
 .footer-contenido {
     max-width: 1400px;
-
     margin: auto;
 }
 
-/* FILAS */
-
 .footer-linea {
     display: flex;
-
     justify-content: space-between;
     align-items: center;
-
     gap: 25px;
-
     margin-bottom: 20px;
-
     line-height: 1.8;
-
     color: #dddddd;
 }
 
-/* ENLACES */
-
 .footer-linea a {
     color: #c7b27a;
-
     text-decoration: none;
-
     font-weight: 600;
-
     transition: .25s ease;
 }
 
@@ -565,26 +357,17 @@ function mostrarMensaje(idioma) {
     color: white;
 }
 
-/* SEPARADOR */
-
 .linea-footer {
     width: 100%;
     height: 1px;
-
     background: white;
-
     margin: 35px 0;
-
     opacity: .15;
 }
 
-/* COPYRIGHT */
-
 .footer-abajo {
     text-align: center;
-
     color: #888888;
-
     font-size: 12px;
     line-height: 1.8;
 }
@@ -618,6 +401,10 @@ function mostrarMensaje(idioma) {
         font-size: 15px;
     }
 
+    .idiomas-botones {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px 15px;
+    }
 }
 
 /* =================================
@@ -628,9 +415,7 @@ function mostrarMensaje(idioma) {
 
     nav {
         position: relative;
-
         padding: 9px 5px;
-
         gap: 2px;
     }
 
@@ -670,11 +455,36 @@ function mostrarMensaje(idioma) {
 
     .bloque {
         grid-column: auto !important;
-
         padding: 25px 23px;
-
         font-size: 14px;
         line-height: 1.85;
+    }
+
+    .vecinos-mundo {
+        padding: 65px 18px;
+    }
+
+    .vecinos-descripcion {
+        font-size: 14px;
+        margin-bottom: 35px;
+    }
+
+    .idiomas-botones {
+        grid-template-columns: 1fr;
+        gap: 23px;
+    }
+
+    .btn-idioma {
+        min-height: 68px;
+    }
+
+    .mensaje-idioma {
+        padding: 22px;
+        margin-top: 30px;
+    }
+
+    .mensaje-idioma p {
+        font-size: 15px;
     }
 
     footer {
@@ -684,16 +494,13 @@ function mostrarMensaje(idioma) {
     .footer-linea {
         flex-direction: column;
         align-items: flex-start;
-
         gap: 7px;
-
         margin-bottom: 22px;
     }
 
     .footer-abajo {
         font-size: 10px;
     }
-
 }
 
 /* =================================
@@ -706,10 +513,14 @@ function mostrarMensaje(idioma) {
         scroll-behavior: auto;
     }
 
-    .bloque {
+    .bloque,
+    .btn-idioma {
         transition: none;
     }
 
+    .mensaje-idioma.visible {
+        animation: none;
+    }
 }
 
 </style>
@@ -722,23 +533,14 @@ function mostrarMensaje(idioma) {
 ================================= -->
 
 <nav>
-
     <a href="/">Inicio</a>
-
     <a href="/Nosotros/">Nosotros</a>
-
     <a href="/historia/">Historia</a>
-
     <a href="/noticias/">Noticias</a>
-
     <a href="/Donaciones/">Donaciones</a>
-
     <a href="/Productos/">Productos</a>
-
     <a href="/Soporte tecnico/">Soporte técnico</a>
-
 </nav>
-
 
 <!-- =================================
      ENCABEZADO
@@ -757,7 +559,6 @@ function mostrarMensaje(idioma) {
 
 </header>
 
-
 <!-- =================================
      CONTENIDO PRINCIPAL
 ================================= -->
@@ -772,49 +573,85 @@ function mostrarMensaje(idioma) {
 
     </div>
 
-
     <section class="bloques">
 
-
         <div class="bloque">
-
-          Somos  la organización comunitaria funcional que representa a los vecinos de lican ray, promoviendo su desarrollo, nuestro orden, seguridad y buen vivir procurando nuestro bienestar y su integridad como comunidad, siendo en cada reunión, una comunidad activa en participación y propuesta a mejorar en cada ámbito.
-
+            Somos  la organización comunitaria funcional que representa a los vecinos de lican ray, promoviendo su desarrollo, nuestro orden, seguridad y buen vivir procurando nuestro bienestar y su integridad como comunidad, siendo en cada reunión, una comunidad activa en participación y propuesta a mejorar en cada ámbito.
         </div>
 
-
         <div class="bloque">
-
-         Actualmente, contamos con más de 150 socios al día en las cuotas, cada uno participando en reuniones constantes, proyectos y apoyo en todo sentido, siendo de esta manera una institución en la que confían  cada uno de sus integrantes por su transparencia en datos, operaciones y elecciones, siendo así  la voz viva de los vecinos de Lican Ray.
-
+            Actualmente, contamos con más de 150 socios al día en las cuotas, cada uno participando en reuniones constantes, proyectos y apoyo en todo sentido, siendo de esta manera una institución en la que confían  cada uno de sus integrantes por su transparencia en datos, operaciones y elecciones, siendo así  la voz viva de los vecinos de Lican Ray.
         </div>
 
-
         <div class="bloque">
-
-          Uno de nuestros proyectos que cabe recalcar es la entrega de 80 basureros a nuestros socios activos, así promoviendo la limpieza de nuestro pueblo, el orden y el cuidado de nuestras bondades naturales, costeados al 100% por la junta de vecinos lican ray comuna y particulares.
-
+            Uno de nuestros proyectos que cabe recalcar es la entrega de 80 basureros a nuestros socios activos, así promoviendo la limpieza de nuestro pueblo, el orden y el cuidado de nuestras bondades naturales, costeados al 100% por la junta de vecinos lican ray comuna y particulares.
         </div>
 
-
         <div class="bloque">
-
-           Otro de los proyectos destacados son las 10 Becas a los 10 estudiantes con mejor rendimiento académico, con el fin de apoyar la situación económica de las familias de los estudiantes e incentivar el estudio y el esfuerzo, este proyecto también fue costeado por la junta de vecinos lican ray comuna.
-
+            Otro de los proyectos destacados son las 10 Becas a los 10 estudiantes con mejor rendimiento académico, con el fin de apoyar la situación económica de las familias de los estudiantes e incentivar el estudio y el esfuerzo, este proyecto también fue costeado por la junta de vecinos lican ray comuna.
         </div>
 
-
         <div class="bloque">
-
-         Actualmente, no nos hemos detenido con los proyectos en beneficio a nuestro pueblo ni mucho menos nuestra transparencia frente a nuestros socios, cuales se les da beneficios por ser parte de nuestra junta de vecinos, siendo por ejemplo, la reducción de un 66% del valor total, cabe recalcar, que los certificados de residencia son actualmente nuestra principal fuente de ingresos de la junta de vecinos (con más de 1000 certificados de residencia entregados, siendo este en un 100% destinado a la junta de vecinos).
-
+            Actualmente, no nos hemos detenido con los proyectos en beneficio a nuestro pueblo ni mucho menos nuestra transparencia frente a nuestros socios, cuales se les da beneficios por ser parte de nuestra junta de vecinos, siendo por ejemplo, la reducción de un 66% del valor total, cabe recalcar, que los certificados de residencia son actualmente nuestra principal fuente de ingresos de la junta de vecinos (con más de 1000 certificados de residencia entregados, siendo este en un 100% destinado a la junta de vecinos).
         </div>
-
 
     </section>
 
 </main>
 
+<!-- =================================
+     VECINOS DEL MUNDO
+================================= -->
+
+<section class="vecinos-mundo" id="vecinos-del-mundo">
+
+    <div class="vecinos-contenido">
+
+        <h2>VECINOS DEL MUNDO, AYÚDENOS A PROTEGER NUESTRO LAGO</h2>
+
+        <p class="vecinos-descripcion">
+            El cuidado del Lago Calafquén es responsabilidad de todos.
+            Invitamos a personas de todo el mundo a sumarse a esta iniciativa.
+        </p>
+
+        <div class="idiomas-botones">
+
+            <div class="idioma">
+                <h3>ENGLISH</h3>
+                <button class="btn-idioma ingles" onclick="mostrarMensaje('ingles')" aria-label="Mostrar mensaje en inglés">
+                    ENGLISH
+                </button>
+            </div>
+
+            <div class="idioma">
+                <h3>ESPAÑOL</h3>
+                <button class="btn-idioma espanol" onclick="mostrarMensaje('espanol')" aria-label="Mostrar mensaje en español">
+                    ESPAÑOL
+                </button>
+            </div>
+
+            <div class="idioma">
+                <h3>中文</h3>
+                <button class="btn-idioma chino" onclick="mostrarMensaje('chino')" aria-label="显示中文信息">
+                    中文
+                </button>
+            </div>
+
+            <div class="idioma">
+                <h3>ITALIANO</h3>
+                <button class="btn-idioma italiano" onclick="mostrarMensaje('italiano')" aria-label="Mostrare il messaggio in italiano">
+                    ITALIANO
+                </button>
+            </div>
+
+        </div>
+
+        <div id="mensaje-idioma" class="mensaje-idioma" aria-live="polite">
+        </div>
+
+    </div>
+
+</section>
 
 <!-- =================================
      FOOTER
@@ -825,75 +662,144 @@ function mostrarMensaje(idioma) {
     <div class="footer-contenido">
 
         <div class="footer-linea">
-
             <span>Junta de vecinos lican ray comuna 1997</span>
-
             <span>74.527.700-4</span>
-
         </div>
 
-
         <div class="footer-linea">
-
             <span>cacique millañanco 315</span>
-
             <span>Contacto: junta2023vecinos.licanraycomuna@gmail.com</span>
-
         </div>
 
-
         <div class="footer-linea">
-
             <span>+56 9 9226 3238</span>
 
             <span>
                 <a href="/Productos/">Certificado de residencia</a>
             </span>
-
         </div>
-
 
         <div class="linea-footer"></div>
 
-
         <div class="footer-abajo">
-
             © 2026 Junta de Vecinos Lican Ray Comuna 1997 — Ley N° 19.418. Todos los derechos reservados.
-
         </div>
 
     </div>
 
 </footer>
 
-
 <!-- =================================
-     ANIMACIONES
+     FUNCIONES Y ANIMACIONES
 ================================= -->
 
 <script>
+
+// MENSAJES EN LOS CUATRO IDIOMAS
+
+function mostrarMensaje(idioma) {
+
+    const enlaceInformacion = "https://informacion.licanray.cl";
+
+    const mensajes = {
+
+        ingles: `
+            <p>
+                Citizens of the world, we invite you to digitally sign our
+                campaign to protect Lake Calafquén. To sign, simply press
+                the "Sign" button above. For more information, please visit
+                the following link:
+                <br><br>
+                <a href="${enlaceInformacion}" target="_blank" rel="noopener noreferrer">
+                    More information
+                </a>
+            </p>
+        `,
+
+        espanol: `
+            <p>
+                Vecinos del mundo, los invitamos a firmar digitalmente por
+                una campaña para proteger nuestro Lago Calafquén. Para firmar,
+                solo tiene que apretar este botón de arriba que dice firmar.
+                Para más información, diríjase al siguiente link:
+                <br><br>
+                <a href="${enlaceInformacion}" target="_blank" rel="noopener noreferrer">
+                    Más información
+                </a>
+            </p>
+        `,
+
+        chino: `
+            <p>
+                世界各地的朋友们，我们诚邀您通过数字签名支持保护卡拉夫肯湖的活动。
+                如需签名，只需点击上方标有“签名”的按钮。
+                如需了解更多信息，请访问以下链接：
+                <br><br>
+                <a href="${enlaceInformacion}" target="_blank" rel="noopener noreferrer">
+                    更多信息
+                </a>
+            </p>
+        `,
+
+        italiano: `
+            <p>
+                Cittadini del mondo, vi invitiamo a firmare digitalmente
+                la nostra campagna per proteggere il Lago Calafquén.
+                Per firmare, basta premere il pulsante qui sopra con la
+                scritta "Firma". Per maggiori informazioni, visitate
+                il seguente link:
+                <br><br>
+                <a href="${enlaceInformacion}" target="_blank" rel="noopener noreferrer">
+                    Maggiori informazioni
+                </a>
+            </p>
+        `
+
+    };
+
+    const caja = document.getElementById("mensaje-idioma");
+
+    if (mensajes[idioma]) {
+        caja.innerHTML = mensajes[idioma];
+        caja.classList.remove("visible");
+
+        // Reinicia la animación
+        void caja.offsetWidth;
+
+        caja.classList.add("visible");
+    }
+
+}
+
+
+// ANIMACIONES DE LAS TARJETAS
 
 document.addEventListener("DOMContentLoaded", function () {
 
     const bloques = document.querySelectorAll('.bloque');
 
-    const observer = new IntersectionObserver((entries) => {
+    if ("IntersectionObserver" in window) {
 
-        entries.forEach(entry => {
+        const observer = new IntersectionObserver((entries) => {
 
-            if (entry.isIntersecting) {
+            entries.forEach(entry => {
 
-                entry.target.classList.add('visible');
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
 
-                observer.unobserve(entry.target);
+            });
 
-            }
+        }, { threshold: 0.12 });
 
-        });
+        bloques.forEach(bloque => observer.observe(bloque));
 
-    }, { threshold: 0.12 });
+    } else {
 
-    bloques.forEach(bloque => observer.observe(bloque));
+        bloques.forEach(bloque => bloque.classList.add('visible'));
+
+    }
 
 });
 
