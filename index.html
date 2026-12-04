@@ -70,7 +70,7 @@ nav a:hover {
 }
 
 /* =================================
-   ENCABEZADO PRINCIPAL
+   ENCABEZADO
 ================================= */
 
 .encabezado {
@@ -116,10 +116,6 @@ nav a:hover {
     margin: auto;
     padding: 65px 5% 85px;
 }
-
-/* =================================
-   TÍTULO DE SECCIÓN
-================================= */
 
 .seccion-titulo {
     text-align: center;
@@ -216,101 +212,215 @@ nav a:hover {
     line-height: 1.8;
     color: #dcebef;
     max-width: 750px;
-    margin: 0 auto 45px;
+    margin: 0 auto 40px;
 }
 
-/* BOTONES DE IDIOMAS */
+/* =================================
+   SELECTOR DE IDIOMAS
+================================= */
 
 .idiomas-botones {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
-    align-items: stretch;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.idioma {
+    padding: 15px 10px;
 }
 
 .idioma h3 {
     font-family: 'Montserrat', sans-serif;
-    font-size: 17px;
-    margin: 0 0 14px;
+    font-size: 16px;
+    margin-bottom: 12px;
     color: white;
 }
 
-.btn-idioma {
-    width: 100%;
-    min-height: 90px;
-    border: none;
-    border-radius: 15px;
-    color: white;
+.idioma-enlace {
+    display: inline-block;
     font-family: 'Montserrat', sans-serif;
     font-size: 19px;
     font-weight: 800;
+    text-decoration: none;
     cursor: pointer;
-    transition: transform .25s, filter .25s, box-shadow .25s;
-    box-shadow: 0 7px 18px rgba(0,0,0,0.2);
+    transition: .25s ease;
 }
 
-.btn-idioma:hover {
-    transform: translateY(-6px);
-    filter: brightness(1.12);
-    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+.idioma-enlace:hover {
+    transform: translateY(-4px);
+    text-decoration: underline;
 }
 
-.btn-idioma:focus-visible {
-    outline: 3px solid white;
-    outline-offset: 4px;
+.enlace-ingles {
+    color: #65adff;
 }
 
-.ingles {
-    background: #2878d0;
+.enlace-espanol {
+    color: #ff7777;
 }
 
-.espanol {
-    background: #d83b3b;
+.enlace-chino {
+    color: #ffd65b;
 }
 
-.chino {
-    background: #e4a817;
-    color: #202020;
+.enlace-italiano {
+    color: #62df9a;
 }
 
-.italiano {
-    background: #159653;
-}
-
-/* MENSAJE TRADUCIDO */
+/* =================================
+   MENSAJE EN EL IDIOMA SELECCIONADO
+================================= */
 
 .mensaje-idioma {
     display: none;
-    margin: 40px auto 0;
-    max-width: 850px;
-    padding: 30px;
-    background: rgba(255,255,255,0.11);
+    max-width: 900px;
+    margin: 35px auto 0;
+    padding: 35px;
+    background: rgba(255,255,255,0.10);
     border: 1px solid rgba(255,255,255,0.2);
     border-radius: 18px;
-    text-align: left;
+    text-align: center;
 }
 
 .mensaje-idioma.visible {
     display: block;
-    animation: aparecerMensaje .35s ease;
+    animation: aparecerMensaje .4s ease;
 }
 
 .mensaje-idioma p {
     font-size: 17px;
     line-height: 1.9;
     color: white;
+    margin-bottom: 22px;
 }
 
-.mensaje-idioma a {
+.mensaje-idioma .enlace-informacion {
     color: #ffdc76;
     font-weight: 700;
     text-decoration: underline;
 }
 
+/* BOTÓN DE FIRMA */
+
+.boton-firmar {
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+    padding: 19px 35px;
+    border: none;
+    border-radius: 12px;
+    background: #f3c536;
+    color: #172b35;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 7px 20px rgba(0,0,0,0.25);
+    transition: .25s ease;
+}
+
+.boton-firmar:hover:not(:disabled) {
+    background: #ffdc65;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+.boton-firmar:disabled {
+    background: #a8b5b9;
+    color: #26363b;
+    cursor: not-allowed;
+}
+
+.mensaje-confirmacion {
+    display: none;
+    margin-top: 18px;
+    color: #a8f2c5;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mensaje-confirmacion.visible {
+    display: block;
+}
+
+/* =================================
+   CONTADOR DE FIRMAS
+================================= */
+
+.contador-firmas {
+    max-width: 850px;
+    margin: 55px auto 0;
+    padding: 35px 30px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+}
+
+.contador-titulo {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #dcebef;
+    margin-bottom: 15px;
+}
+
+.contador-numero {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(35px, 7vw, 65px);
+    font-weight: 800;
+    color: #ffdc65;
+    line-height: 1.2;
+    margin-bottom: 22px;
+    text-shadow: 0 3px 15px rgba(0,0,0,0.2);
+}
+
+.contador-numero span {
+    font-size: clamp(22px, 4vw, 35px);
+    color: white;
+}
+
+/* BARRA DE PROGRESO */
+
+.barra-fondo {
+    width: 100%;
+    height: 19px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 30px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.barra-progreso {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #f4b942, #ffdf70);
+    border-radius: 30px;
+    transition: width .7s ease;
+}
+
+.porcentaje-meta {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.meta-descripcion {
+    margin-top: 9px;
+    font-size: 13px;
+    color: #c5d8df;
+}
+
+/* ANIMACIÓN */
+
 @keyframes aparecerMensaje {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(15px);
     }
 
     to {
@@ -403,7 +513,7 @@ footer {
 
     .idiomas-botones {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 25px 15px;
+        gap: 15px;
     }
 }
 
@@ -466,25 +576,49 @@ footer {
 
     .vecinos-descripcion {
         font-size: 14px;
-        margin-bottom: 35px;
     }
 
     .idiomas-botones {
-        grid-template-columns: 1fr;
-        gap: 23px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
     }
 
-    .btn-idioma {
-        min-height: 68px;
+    .idioma {
+        padding: 12px 5px;
+    }
+
+    .idioma h3 {
+        font-size: 13px;
+    }
+
+    .idioma-enlace {
+        font-size: 17px;
     }
 
     .mensaje-idioma {
-        padding: 22px;
-        margin-top: 30px;
+        padding: 23px 18px;
     }
 
     .mensaje-idioma p {
+        font-size: 14px;
+    }
+
+    .boton-firmar {
+        padding: 17px 20px;
+        font-size: 14px;
+    }
+
+    .contador-firmas {
+        padding: 28px 18px;
+        margin-top: 40px;
+    }
+
+    .contador-titulo {
         font-size: 15px;
+    }
+
+    .porcentaje-meta {
+        font-size: 18px;
     }
 
     footer {
@@ -514,7 +648,7 @@ footer {
     }
 
     .bloque,
-    .btn-idioma {
+    .boton-firmar {
         transition: none;
     }
 
@@ -614,39 +748,78 @@ footer {
             Invitamos a personas de todo el mundo a sumarse a esta iniciativa.
         </p>
 
+        <!-- SELECTOR DE IDIOMAS -->
+
         <div class="idiomas-botones">
 
             <div class="idioma">
                 <h3>ENGLISH</h3>
-                <button class="btn-idioma ingles" onclick="mostrarMensaje('ingles')" aria-label="Mostrar mensaje en inglés">
+                <a href="#mensaje-idioma"
+                   class="idioma-enlace enlace-ingles"
+                   onclick="mostrarMensaje('ingles'); return false;">
                     ENGLISH
-                </button>
+                </a>
             </div>
 
             <div class="idioma">
                 <h3>ESPAÑOL</h3>
-                <button class="btn-idioma espanol" onclick="mostrarMensaje('espanol')" aria-label="Mostrar mensaje en español">
+                <a href="#mensaje-idioma"
+                   class="idioma-enlace enlace-espanol"
+                   onclick="mostrarMensaje('espanol'); return false;">
                     ESPAÑOL
-                </button>
+                </a>
             </div>
 
             <div class="idioma">
                 <h3>中文</h3>
-                <button class="btn-idioma chino" onclick="mostrarMensaje('chino')" aria-label="显示中文信息">
+                <a href="#mensaje-idioma"
+                   class="idioma-enlace enlace-chino"
+                   onclick="mostrarMensaje('chino'); return false;">
                     中文
-                </button>
+                </a>
             </div>
 
             <div class="idioma">
                 <h3>ITALIANO</h3>
-                <button class="btn-idioma italiano" onclick="mostrarMensaje('italiano')" aria-label="Mostrare il messaggio in italiano">
+                <a href="#mensaje-idioma"
+                   class="idioma-enlace enlace-italiano"
+                   onclick="mostrarMensaje('italiano'); return false;">
                     ITALIANO
-                </button>
+                </a>
             </div>
 
         </div>
 
+        <!-- MENSAJE DINÁMICO -->
+
         <div id="mensaje-idioma" class="mensaje-idioma" aria-live="polite">
+        </div>
+
+        <!-- CONTADOR -->
+
+        <div class="contador-firmas">
+
+            <div class="contador-titulo">
+                FIRMAS RECOLECTADAS
+            </div>
+
+            <div class="contador-numero">
+                <span id="numero-firmas">0</span>
+                <span>/ 100.000</span>
+            </div>
+
+            <div class="barra-fondo">
+                <div class="barra-progreso" id="barra-progreso"></div>
+            </div>
+
+            <div class="porcentaje-meta" id="porcentaje-meta">
+                0% DE LA META COMPLETADA
+            </div>
+
+            <div class="meta-descripcion">
+                Nuestra meta es reunir 100.000 firmas para proteger el Lago Calafquén.
+            </div>
+
         </div>
 
     </div>
@@ -690,14 +863,131 @@ footer {
 </footer>
 
 <!-- =================================
-     FUNCIONES Y ANIMACIONES
+     JAVASCRIPT
 ================================= -->
 
 <script>
 
-// MENSAJES EN LOS CUATRO IDIOMAS
+/* =================================
+   CONFIGURACIÓN DEL CONTADOR
+================================= */
+
+const META_FIRMAS = 100000;
+
+const CLAVE_CONTADOR = "firmasLagoCalafquen";
+const CLAVE_SESION = "firmaLagoCalafquenSesion";
+
+
+/* =================================
+   ACTUALIZAR CONTADOR Y PORCENTAJE
+================================= */
+
+function actualizarContador() {
+
+    let firmas = Number(localStorage.getItem(CLAVE_CONTADOR)) || 0;
+
+    firmas = Math.max(0, Math.floor(firmas));
+
+    const porcentaje = Math.min(
+        (firmas / META_FIRMAS) * 100,
+        100
+    );
+
+    document.getElementById("numero-firmas").textContent =
+        firmas.toLocaleString("es-CL");
+
+    document.getElementById("barra-progreso").style.width =
+        porcentaje + "%";
+
+    document.getElementById("porcentaje-meta").textContent =
+        porcentaje.toLocaleString("es-CL", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }) + "% DE LA META COMPLETADA";
+
+}
+
+
+/* =================================
+   REGISTRAR FIRMA
+================================= */
+
+function registrarFirma() {
+
+    const yaFirmo = sessionStorage.getItem(CLAVE_SESION);
+
+    if (yaFirmo) {
+
+        const mensaje = document.getElementById("mensaje-confirmacion");
+
+        mensaje.textContent = mensajesConfirmacion[idiomaActual].repetido;
+        mensaje.classList.add("visible");
+
+        return;
+    }
+
+    let firmas = Number(localStorage.getItem(CLAVE_CONTADOR)) || 0;
+
+    firmas++;
+
+    localStorage.setItem(CLAVE_CONTADOR, firmas);
+
+    sessionStorage.setItem(CLAVE_SESION, "true");
+
+    actualizarContador();
+
+    const boton = document.getElementById("boton-firmar");
+
+    if (boton) {
+        boton.disabled = true;
+    }
+
+    const mensaje = document.getElementById("mensaje-confirmacion");
+
+    mensaje.textContent = mensajesConfirmacion[idiomaActual].exito;
+    mensaje.classList.add("visible");
+
+}
+
+
+/* =================================
+   MENSAJES DE CONFIRMACIÓN
+================================= */
+
+const mensajesConfirmacion = {
+
+    ingles: {
+        exito: "Thank you! Your participation has been registered in this browser session.",
+        repetido: "Your participation has already been registered in this session."
+    },
+
+    espanol: {
+        exito: "¡Gracias! Tu participación ha sido registrada en esta sesión del navegador.",
+        repetido: "Tu participación ya fue registrada en esta sesión."
+    },
+
+    chino: {
+        exito: "感谢您的参与！您的参与已在本次浏览器会话中记录。",
+        repetido: "您已在本次会话中提交过。"
+    },
+
+    italiano: {
+        exito: "Grazie! La tua partecipazione è stata registrata in questa sessione del browser.",
+        repetido: "La tua partecipazione è già stata registrata in questa sessione."
+    }
+
+};
+
+
+/* =================================
+   MENSAJES EN CUATRO IDIOMAS
+================================= */
+
+let idiomaActual = "espanol";
 
 function mostrarMensaje(idioma) {
+
+    idiomaActual = idioma;
 
     const enlaceInformacion = "https://informacion.licanray.cl";
 
@@ -707,76 +997,138 @@ function mostrarMensaje(idioma) {
             <p>
                 Citizens of the world, we invite you to digitally sign our
                 campaign to protect Lake Calafquén. To sign, simply press
-                the "Sign" button above. For more information, please visit
-                the following link:
+                the button below that says "PRESS HERE TO SIGN".
+                For more information, please visit the following link:
                 <br><br>
-                <a href="${enlaceInformacion}" target="_blank" rel="noopener noreferrer">
+                <a class="enlace-informacion"
+                   href="${enlaceInformacion}"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     More information
                 </a>
             </p>
+
+            <button id="boton-firmar" class="boton-firmar"
+                    onclick="registrarFirma()">
+                PRESS HERE TO SIGN
+            </button>
+
+            <div id="mensaje-confirmacion" class="mensaje-confirmacion"></div>
         `,
 
         espanol: `
             <p>
                 Vecinos del mundo, los invitamos a firmar digitalmente por
                 una campaña para proteger nuestro Lago Calafquén. Para firmar,
-                solo tiene que apretar este botón de arriba que dice firmar.
+                solo tiene que presionar el botón de abajo que dice
+                "PRESIONE AQUÍ PARA FIRMAR".
                 Para más información, diríjase al siguiente link:
                 <br><br>
-                <a href="${enlaceInformacion}" target="_blank" rel="noopener noreferrer">
+                <a class="enlace-informacion"
+                   href="${enlaceInformacion}"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     Más información
                 </a>
             </p>
+
+            <button id="boton-firmar" class="boton-firmar"
+                    onclick="registrarFirma()">
+                PRESIONE AQUÍ PARA FIRMAR
+            </button>
+
+            <div id="mensaje-confirmacion" class="mensaje-confirmacion"></div>
         `,
 
         chino: `
             <p>
                 世界各地的朋友们，我们诚邀您通过数字签名支持保护卡拉夫肯湖的活动。
-                如需签名，只需点击上方标有“签名”的按钮。
+                如需签名，请点击下方标有“点击此处签名”的按钮。
                 如需了解更多信息，请访问以下链接：
                 <br><br>
-                <a href="${enlaceInformacion}" target="_blank" rel="noopener noreferrer">
+                <a class="enlace-informacion"
+                   href="${enlaceInformacion}"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     更多信息
                 </a>
             </p>
+
+            <button id="boton-firmar" class="boton-firmar"
+                    onclick="registrarFirma()">
+                点击此处签名
+            </button>
+
+            <div id="mensaje-confirmacion" class="mensaje-confirmacion"></div>
         `,
 
         italiano: `
             <p>
                 Cittadini del mondo, vi invitiamo a firmare digitalmente
                 la nostra campagna per proteggere il Lago Calafquén.
-                Per firmare, basta premere il pulsante qui sopra con la
-                scritta "Firma". Per maggiori informazioni, visitate
-                il seguente link:
+                Per firmare, premete il pulsante qui sotto con la scritta
+                "PREMI QUI PER FIRMARE".
+                Per maggiori informazioni, visitate il seguente link:
                 <br><br>
-                <a href="${enlaceInformacion}" target="_blank" rel="noopener noreferrer">
+                <a class="enlace-informacion"
+                   href="${enlaceInformacion}"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     Maggiori informazioni
                 </a>
             </p>
+
+            <button id="boton-firmar" class="boton-firmar"
+                    onclick="registrarFirma()">
+                PREMI QUI PER FIRMARE
+            </button>
+
+            <div id="mensaje-confirmacion" class="mensaje-confirmacion"></div>
         `
 
     };
 
     const caja = document.getElementById("mensaje-idioma");
 
-    if (mensajes[idioma]) {
-        caja.innerHTML = mensajes[idioma];
-        caja.classList.remove("visible");
+    if (!mensajes[idioma]) {
+        return;
+    }
 
-        // Reinicia la animación
-        void caja.offsetWidth;
+    caja.innerHTML = mensajes[idioma];
 
-        caja.classList.add("visible");
+    caja.classList.remove("visible");
+
+    void caja.offsetWidth;
+
+    caja.classList.add("visible");
+
+    // Evita contar más de una vez por sesión de navegador
+
+    if (sessionStorage.getItem(CLAVE_SESION)) {
+
+        const boton = document.getElementById("boton-firmar");
+
+        boton.disabled = true;
+
+        const confirmacion = document.getElementById("mensaje-confirmacion");
+
+        confirmacion.textContent = mensajesConfirmacion[idioma].repetido;
+
+        confirmacion.classList.add("visible");
     }
 
 }
 
 
-// ANIMACIONES DE LAS TARJETAS
+/* =================================
+   ANIMACIONES DE TARJETAS
+================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const bloques = document.querySelectorAll('.bloque');
+    actualizarContador();
+
+    const bloques = document.querySelectorAll(".bloque");
 
     if ("IntersectionObserver" in window) {
 
@@ -785,8 +1137,11 @@ document.addEventListener("DOMContentLoaded", function () {
             entries.forEach(entry => {
 
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
+
+                    entry.target.classList.add("visible");
+
                     observer.unobserve(entry.target);
+
                 }
 
             });
@@ -797,7 +1152,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     } else {
 
-        bloques.forEach(bloque => bloque.classList.add('visible'));
+        bloques.forEach(bloque => bloque.classList.add("visible"));
 
     }
 
