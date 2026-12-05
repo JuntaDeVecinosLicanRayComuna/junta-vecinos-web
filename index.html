@@ -11,11 +11,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-
-/* =====================================
-   CONFIGURACIÓN GENERAL
-===================================== */
-
 * {
     margin: 0;
     padding: 0;
@@ -35,70 +30,18 @@ body {
     background: transparent;
 }
 
-/* =====================================
-   FONDO ANIMADO DEL LAGO CALAFQUÉN
-===================================== */
-
-.fondo-lago {
+body::before {
+    content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-    background: #102c3b;
+    background-image: url("https://upload.wikimedia.org/wikipedia/commons/b/bb/Lago_Calafqu%C3%A9n_desde_la_Playa_Chica_de_Lican_Ray.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
-.fondo-foto {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: cover;
-    object-position: center;
-
-    opacity: 0;
-    transform: scale(1.12);
-
-    transition:
-        opacity 5s cubic-bezier(.22,.61,.36,1),
-        transform 5s ease-in-out;
-
-    will-change: opacity, transform;
-}
-
-.fondo-foto.activa {
-    opacity: 1;
-}
-
-/* Movimiento cinematográfico */
-
-.fondo-foto.movimiento {
-    animation: movimientoPaisaje 18s cubic-bezier(.37,.05,.25,1) forwards;
-}
-
-@keyframes movimientoPaisaje {
-
-    0% {
-        transform: scale(1.12) translate3d(0, 0, 0);
-    }
-
-    35% {
-        transform: scale(1.085) translate3d(-0.35%, -0.2%, 0);
-    }
-
-    70% {
-        transform: scale(1.055) translate3d(-0.65%, -0.35%, 0);
-    }
-
-    100% {
-        transform: scale(1.035) translate3d(-0.2%, 0.15%, 0);
-    }
-}
-
-/* =====================================
-   NAVEGACIÓN
-===================================== */
+/* NAVEGACIÓN */
 
 nav {
     position: sticky;
@@ -132,9 +75,7 @@ nav a:hover {
     transform: translateY(-2px);
 }
 
-/* =====================================
-   CAMPAÑA VECINOS DEL MUNDO
-===================================== */
+/* CAMPAÑA VECINOS DEL MUNDO */
 
 .vecinos-mundo {
     position: relative;
@@ -142,8 +83,7 @@ nav a:hover {
     padding: 90px 25px;
     color: white;
     text-align: center;
-    background:
-        linear-gradient(125deg,
+    background: linear-gradient(125deg,
         rgba(3,22,43,.96),
         rgba(0,92,125,.91),
         rgba(4,40,65,.96));
@@ -192,15 +132,94 @@ nav a:hover {
 
 .vecinos-descripcion {
     max-width: 780px;
-    margin: auto auto 42px;
+    margin: auto auto 35px;
     font-size: 16px;
     line-height: 1.9;
     color: #e3f7ff;
 }
 
-/* =====================================
-   BOTONES DE IDIOMAS
-===================================== */
+/* TRADUCTOR AUTOMÁTICO DE TODA LA PÁGINA */
+
+.traductor-completo {
+    max-width: 650px;
+    margin: 0 auto 32px;
+    padding: 20px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 15px;
+    backdrop-filter: blur(8px);
+}
+
+.traductor-titulo {
+    display: block;
+    margin-bottom: 12px;
+    color: #ffe58a;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.traductor-descripcion {
+    margin-bottom: 15px;
+    color: #e3f7ff;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Personalización del selector de Google */
+
+#google_translate_element {
+    display: flex;
+    justify-content: center;
+    min-height: 42px;
+}
+
+#google_translate_element .goog-te-gadget {
+    color: white !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 0 !important;
+}
+
+#google_translate_element .goog-te-combo {
+    width: min(100%, 340px);
+    min-height: 44px;
+    padding: 9px 14px;
+    border: 2px solid #e9c75e;
+    border-radius: 9px;
+    outline: none;
+    background: white;
+    color: #183344;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#google_translate_element .goog-te-combo:focus {
+    box-shadow: 0 0 0 4px rgba(255,220,100,.25);
+}
+
+.goog-te-gadget span,
+.goog-te-gadget img {
+    display: none !important;
+}
+
+/* Ocultar la barra superior automática de Google */
+
+.goog-te-banner-frame,
+.goog-te-balloon-frame {
+    display: none !important;
+}
+
+body {
+    top: 0 !important;
+}
+
+.skiptranslate {
+    color: inherit;
+}
+
+/* BOTONES DE IDIOMAS DE LA CAMPAÑA */
 
 .idiomas-botones {
     display: grid;
@@ -236,26 +255,10 @@ nav a:hover {
 }
 
 .bandera {
-    width: 34px;
-    height: 25px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    font-size: 27px;
 }
 
-.bandera img {
-    width: 34px;
-    height: 23px;
-    display: block;
-    object-fit: cover;
-    border-radius: 3px;
-    box-shadow: 0 2px 5px rgba(0,0,0,.3);
-}
-
-/* =====================================
-   MENSAJES TRADUCIDOS
-===================================== */
+/* MENSAJES TRADUCIDOS */
 
 .mensaje-idioma {
     display: none;
@@ -306,21 +309,6 @@ nav a:hover {
     animation: none;
 }
 
-.enlace-informacion {
-    display: block;
-    margin-top: 22px;
-    color: #ffe27b;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    transition: .25s ease;
-}
-
-.enlace-informacion:hover {
-    color: white;
-}
-
 .mensaje-confirmacion {
     display: none;
     margin-top: 20px;
@@ -332,9 +320,7 @@ nav a:hover {
     display: block;
 }
 
-/* =====================================
-   EMBLEMA Y CONTADOR
-===================================== */
+/* EMBLEMA Y CONTADOR */
 
 .emblema-firmas {
     padding: 65px 20px 85px;
@@ -378,16 +364,13 @@ nav a:hover {
     text-align: center;
     gap: 7px;
     color: white;
-    background:
-        linear-gradient(110deg,
+    background: linear-gradient(110deg,
         rgba(0,35,82,.97),
         rgba(0,119,172,.97),
         rgba(0,43,93,.97));
     border-top: 4px solid #ffdb66;
     border-bottom: 4px solid #ffdb66;
-    box-shadow:
-        0 0 25px rgba(0,0,0,.4),
-        0 0 25px rgba(255,209,77,.2);
+    box-shadow: 0 0 25px rgba(0,0,0,.4);
     backdrop-filter: blur(5px);
 }
 
@@ -396,12 +379,10 @@ nav a:hover {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(
-        110deg,
+    background: linear-gradient(110deg,
         transparent 20%,
         rgba(255,255,255,.2) 48%,
-        transparent 72%
-    );
+        transparent 72%);
     background-size: 220% 100%;
     animation: brillo 4s linear infinite;
 }
@@ -413,9 +394,7 @@ nav a:hover {
     font-size: clamp(25px, 6vw, 75px);
     font-weight: 900;
     color: #ffe27b;
-    text-shadow:
-        0 3px 0 #986b10,
-        0 0 20px rgba(255,220,100,.5);
+    text-shadow: 0 3px 0 #986b10, 0 0 20px rgba(255,220,100,.5);
     line-height: 1.1;
 }
 
@@ -435,8 +414,6 @@ nav a:hover {
     font-weight: 700;
     color: #c9f6ff;
 }
-
-/* Barra de progreso */
 
 .progreso-contenedor {
     position: relative;
@@ -459,9 +436,7 @@ nav a:hover {
     transition: width 1.2s cubic-bezier(.2,.8,.2,1);
 }
 
-/* =====================================
-   GALERÍA DEL LAGO
-===================================== */
+/* GALERÍA */
 
 .galeria {
     padding: 85px 5%;
@@ -529,11 +504,7 @@ nav a:hover {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        to top,
-        rgba(0,0,0,.8),
-        transparent 65%
-    );
+    background: linear-gradient(to top, rgba(0,0,0,.8), transparent 65%);
     pointer-events: none;
 }
 
@@ -562,9 +533,7 @@ nav a:hover {
     color: #ffdc75;
 }
 
-/* =====================================
-   VISOR DE FOTOGRAFÍAS
-===================================== */
+/* VISOR DE FOTOGRAFÍAS */
 
 .visor {
     display: none;
@@ -607,9 +576,7 @@ nav a:hover {
     transform: scale(1.15);
 }
 
-/* =====================================
-   ENCABEZADO PRINCIPAL
-===================================== */
+/* ENCABEZADO PRINCIPAL */
 
 .encabezado {
     padding: 85px 25px 70px;
@@ -643,9 +610,7 @@ nav a:hover {
     background: linear-gradient(90deg,#8c2532,#e7c15b);
 }
 
-/* =====================================
-   CONTENIDO PRINCIPAL
-===================================== */
+/* CONTENIDO PRINCIPAL */
 
 .contenedor {
     max-width: 1500px;
@@ -690,8 +655,7 @@ nav a:hover {
     line-height: 1.95;
     opacity: 0;
     transform: translateY(35px);
-    transition:
-        opacity .8s ease,
+    transition: opacity .8s ease,
         transform .8s cubic-bezier(.2,.8,.2,1),
         box-shadow .35s ease;
 }
@@ -710,9 +674,7 @@ nav a:hover {
     grid-column: 1 / -1;
 }
 
-/* =====================================
-   FOOTER
-===================================== */
+/* FOOTER */
 
 footer {
     padding: 55px 7% 25px;
@@ -760,9 +722,7 @@ footer {
     line-height: 1.8;
 }
 
-/* =====================================
-   ANIMACIONES GENERALES
-===================================== */
+/* ANIMACIONES */
 
 @keyframes aparecer {
     from {
@@ -785,12 +745,8 @@ footer {
 }
 
 @keyframes brillo {
-    from {
-        background-position: 120% 0;
-    }
-    to {
-        background-position: -120% 0;
-    }
+    from { background-position: 120% 0; }
+    to { background-position: -120% 0; }
 }
 
 @keyframes entradaEmblema {
@@ -804,12 +760,9 @@ footer {
     }
 }
 
-/* =====================================
-   TABLETS
-===================================== */
+/* TABLETS */
 
 @media(max-width: 900px) {
-
     .galeria-grid {
         grid-template-columns: repeat(2,minmax(0,1fr));
     }
@@ -823,15 +776,11 @@ footer {
     }
 }
 
-/* =====================================
-   CELULARES
-===================================== */
+/* CELULARES */
 
 @media(max-width: 600px) {
-
     nav {
-        position: sticky;
-        top: 0;
+        position: relative;
         padding: 10px 5px;
         gap: 2px;
     }
@@ -847,6 +796,18 @@ footer {
 
     .vecinos-descripcion {
         font-size: 14px;
+    }
+
+    .traductor-completo {
+        padding: 16px 12px;
+    }
+
+    .traductor-titulo {
+        font-size: 14px;
+    }
+
+    #google_translate_element .goog-te-combo {
+        font-size: 13px;
     }
 
     .idiomas-botones {
@@ -962,19 +923,7 @@ footer {
     }
 }
 
-/* =====================================
-   RESPETAR PREFERENCIA DE MOVIMIENTO
-===================================== */
-
 @media(prefers-reduced-motion: reduce) {
-
-    .fondo-foto,
-    .fondo-foto.movimiento {
-        animation: none !important;
-        transition: opacity 1s ease !important;
-        transform: none !important;
-    }
-
     *,
     *::before,
     *::after {
@@ -984,48 +933,12 @@ footer {
         transition-duration: .01ms !important;
     }
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- =====================================
-     FONDO ANIMADO
-===================================== -->
-
-<div class="fondo-lago" aria-hidden="true">
-
-    <img
-        class="fondo-foto activa"
-        src="https://upload.wikimedia.org/wikipedia/commons/b/bb/Lago_Calafqu%C3%A9n_desde_la_Playa_Chica_de_Lican_Ray.jpg"
-        alt=""
-    >
-
-    <img
-        class="fondo-foto"
-        src="https://commons.wikimedia.org/wiki/Special:FilePath/Lago%20calafquen%20en%20Lican%20Ray.JPG"
-        alt=""
-    >
-
-    <img
-        class="fondo-foto"
-        src="https://commons.wikimedia.org/wiki/Special:FilePath/Lago%20Calafqu%C3%A9n%201.jpg"
-        alt=""
-    >
-
-    <img
-        class="fondo-foto"
-        src="https://commons.wikimedia.org/wiki/Special:FilePath/Lago%20Calafquen.jpg"
-        alt=""
-    >
-
-</div>
-
-
-<!-- =====================================
-     MENÚ
-===================================== -->
+<!-- MENÚ -->
 
 <nav>
     <a href="/">Inicio</a>
@@ -1037,10 +950,7 @@ footer {
     <a href="/Soporte tecnico/">Soporte técnico</a>
 </nav>
 
-
-<!-- =====================================
-     CAMPAÑA VECINOS DEL MUNDO
-===================================== -->
+<!-- CAMPAÑA VECINOS DEL MUNDO -->
 
 <section class="vecinos-mundo" id="vecinos-del-mundo">
 
@@ -1053,33 +963,44 @@ footer {
             Invitamos a personas de todo el mundo a sumarse a esta iniciativa.
         </p>
 
+        <!-- TRADUCTOR DE TODA LA PÁGINA -->
+
+        <div class="traductor-completo">
+
+            <span class="traductor-titulo">
+                🌐 TRADUCIR TODA LA PÁGINA
+            </span>
+
+            <p class="traductor-descripcion">
+                Selecciona tu idioma para traducir automáticamente
+                el contenido completo de este sitio web.
+            </p>
+
+            <div id="google_translate_element"></div>
+
+        </div>
+
+        <!-- BOTONES DE MENSAJES DE LA CAMPAÑA -->
+
         <div class="idiomas-botones">
 
-            <button type="button" class="idioma-boton" onclick="mostrarMensaje('ingles')">
-                <span class="bandera">
-                    <img src="https://flagcdn.com/w80/us.png" alt="Bandera de Estados Unidos">
-                </span>
+            <button class="idioma-boton" onclick="mostrarMensaje('ingles')">
+                <span class="bandera">🇺🇸</span>
                 ENGLISH
             </button>
 
-            <button type="button" class="idioma-boton" onclick="mostrarMensaje('espanol')">
-                <span class="bandera">
-                    <img src="https://flagcdn.com/w80/es.png" alt="Bandera de España">
-                </span>
+            <button class="idioma-boton" onclick="mostrarMensaje('espanol')">
+                <span class="bandera">🇪🇸</span>
                 ESPAÑOL
             </button>
 
-            <button type="button" class="idioma-boton" onclick="mostrarMensaje('portugues')">
-                <span class="bandera">
-                    <img src="https://flagcdn.com/w80/br.png" alt="Bandera de Brasil">
-                </span>
+            <button class="idioma-boton" onclick="mostrarMensaje('portugues')">
+                <span class="bandera">🇧🇷</span>
                 PORTUGUÊS
             </button>
 
-            <button type="button" class="idioma-boton" onclick="mostrarMensaje('deutsch')">
-                <span class="bandera">
-                    <img src="https://flagcdn.com/w80/de.png" alt="Bandera de Alemania">
-                </span>
+            <button class="idioma-boton" onclick="mostrarMensaje('deutsch')">
+                <span class="bandera">🇩🇪</span>
                 DEUTSCH
             </button>
 
@@ -1091,12 +1012,9 @@ footer {
 
 </section>
 
+<!-- EMBLEMA CON CONTADOR -->
 
-<!-- =====================================
-     EMBLEMA CON CONTADOR
-===================================== -->
-
-<section class="emblema-firmas" aria-label="Emblema de la Junta de Vecinos con contador de firmas">
+<section class="emblema-firmas">
 
     <div class="emblema-contenedor">
 
@@ -1130,10 +1048,7 @@ footer {
 
 </section>
 
-
-<!-- =====================================
-     GALERÍA DEL LAGO CALAFQUÉN
-===================================== -->
+<!-- GALERÍA DEL LAGO CALAFQUÉN -->
 
 <section class="galeria" id="galeria">
 
@@ -1166,7 +1081,6 @@ footer {
 
         </div>
 
-
         <div class="foto-card"
              onclick="abrirFoto(this.querySelector('img').src)"
              tabindex="0"
@@ -1182,7 +1096,6 @@ footer {
             <div class="foto-titulo">Lago Calafquén y Volcán Lanín</div>
 
         </div>
-
 
         <div class="foto-card"
              onclick="abrirFoto(this.querySelector('img').src)"
@@ -1200,7 +1113,6 @@ footer {
 
         </div>
 
-
         <div class="foto-card"
              onclick="abrirFoto(this.querySelector('img').src)"
              tabindex="0"
@@ -1217,7 +1129,6 @@ footer {
 
         </div>
 
-
         <div class="foto-card"
              onclick="abrirFoto(this.querySelector('img').src)"
              tabindex="0"
@@ -1233,7 +1144,6 @@ footer {
             <div class="foto-titulo">Ribera del Lago Calafquén</div>
 
         </div>
-
 
         <div class="foto-card"
              onclick="abrirFoto(this.querySelector('img').src)"
@@ -1263,7 +1173,6 @@ footer {
 
 </section>
 
-
 <!-- VISOR DE FOTOGRAFÍAS -->
 
 <div class="visor" id="visor" onclick="cerrarFoto(event)">
@@ -1279,10 +1188,7 @@ footer {
 
 </div>
 
-
-<!-- =====================================
-     ENCABEZADO PRINCIPAL
-===================================== -->
+<!-- ENCABEZADO PRINCIPAL -->
 
 <header class="encabezado">
 
@@ -1297,10 +1203,7 @@ footer {
 
 </header>
 
-
-<!-- =====================================
-     QUIÉNES SOMOS
-===================================== -->
+<!-- QUIÉNES SOMOS -->
 
 <main class="contenedor">
 
@@ -1338,10 +1241,7 @@ footer {
 
 </main>
 
-
-<!-- =====================================
-     FOOTER
-===================================== -->
+<!-- FOOTER -->
 
 <footer>
 
@@ -1375,10 +1275,7 @@ footer {
 
 </footer>
 
-
-<!-- =====================================
-     JAVASCRIPT
-===================================== -->
+<!-- JAVASCRIPT -->
 
 <script>
 
@@ -1388,153 +1285,23 @@ const CLAVE_SESION = "firmaLagoCalafquenSesion";
 
 let idiomaActual = "espanol";
 
-
 /* =====================================
-   FONDO ANIMADO SUAVE
-   Fundido cruzado + movimiento de cámara
+   TRADUCTOR AUTOMÁTICO DE GOOGLE
 ===================================== */
 
-function iniciarFondoAnimado() {
+function googleTranslateElementInit() {
 
-    const fotografias = Array.from(
-        document.querySelectorAll(".fondo-lago .fondo-foto")
+    new google.translate.TranslateElement(
+        {
+            pageLanguage: 'es',
+            autoDisplay: false
+        },
+        'google_translate_element'
     );
-
-    if (fotografias.length < 2) return;
-
-    const movimientoReducido = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    let indiceActual = 0;
-    let temporizador;
-
-    // Preparar las fotografías.
-
-    fotografias.forEach((foto) => {
-        foto.loading = "eager";
-        foto.decoding = "async";
-    });
-
-    // Esperar a que una fotografía esté cargada.
-
-    function prepararImagen(foto) {
-
-        return new Promise((resolve) => {
-
-            if (foto.complete && foto.naturalWidth > 0) {
-                resolve(true);
-                return;
-            }
-
-            let resuelto = false;
-
-            function terminar(resultado) {
-
-                if (resuelto) return;
-
-                resuelto = true;
-
-                foto.removeEventListener("load", alCargar);
-                foto.removeEventListener("error", alError);
-
-                resolve(resultado);
-            }
-
-            function alCargar() {
-                terminar(true);
-            }
-
-            function alError() {
-                terminar(false);
-            }
-
-            foto.addEventListener("load", alCargar);
-            foto.addEventListener("error", alError);
-
-            // Evitar que una imagen defectuosa detenga la animación.
-
-            setTimeout(() => {
-                terminar(false);
-            }, 12000);
-
-        });
-
-    }
-
-    // Preparar la primera fotografía.
-
-    fotografias[0].classList.add("activa");
-
-    if (!movimientoReducido) {
-        fotografias[0].classList.add("movimiento");
-    }
-
-    // Precargar todas las fotografías.
-
-    fotografias.forEach((foto) => {
-
-        const precarga = new Image();
-
-        precarga.src = foto.src;
-
-    });
-
-    // Cambiar de fotografía.
-
-    async function cambiarImagen() {
-
-        const siguienteIndice =
-            (indiceActual + 1) % fotografias.length;
-
-        const imagenActual = fotografias[indiceActual];
-        const imagenSiguiente = fotografias[siguienteIndice];
-
-        const cargada = await prepararImagen(imagenSiguiente);
-
-        // Si no se pudo cargar, intentar con la siguiente.
-
-        if (!cargada) {
-
-            indiceActual = siguienteIndice;
-
-            return;
-        }
-
-        // Iniciar el fundido cruzado.
-
-        imagenActual.classList.remove("activa");
-
-        imagenSiguiente.classList.add("activa");
-
-        if (!movimientoReducido) {
-
-            imagenSiguiente.classList.remove("movimiento");
-
-            void imagenSiguiente.offsetWidth;
-
-            imagenSiguiente.classList.add("movimiento");
-
-        }
-
-        indiceActual = siguienteIndice;
-
-    }
-
-    // Cambiar cada 18 segundos.
-
-    temporizador = setInterval(() => {
-
-        cambiarImagen();
-
-    }, 18000);
 
 }
 
-
-/* =====================================
-   CONTADOR ANIMADO
-===================================== */
+/* CONTADOR ANIMADO */
 
 function actualizarContador() {
 
@@ -1593,10 +1360,7 @@ function actualizarContador() {
     }
 }
 
-
-/* =====================================
-   TEXTOS DE CONFIRMACIÓN
-===================================== */
+/* TEXTOS DE CONFIRMACIÓN */
 
 const mensajesConfirmacion = {
 
@@ -1622,10 +1386,7 @@ const mensajesConfirmacion = {
 
 };
 
-
-/* =====================================
-   REGISTRAR FIRMA
-===================================== */
+/* REGISTRAR FIRMA */
 
 function registrarFirma() {
 
@@ -1669,16 +1430,11 @@ function registrarFirma() {
     }
 }
 
-
-/* =====================================
-   CAMBIO DE IDIOMA
-===================================== */
+/* CAMBIO DE IDIOMA DE LOS MENSAJES DE CAMPAÑA */
 
 function mostrarMensaje(idioma) {
 
     idiomaActual = idioma;
-
-    const enlaceInformacion = "https://TU-SUBDOMINIO-AQUI";
 
     const mensajes = {
 
@@ -1695,13 +1451,6 @@ function mostrarMensaje(idioma) {
             </button>
 
             <div id="mensaje-confirmacion" class="mensaje-confirmacion"></div>
-
-            <a class="enlace-informacion"
-               href="${enlaceInformacion}"
-               target="_blank"
-               rel="noopener">
-                For more information, click here
-            </a>
         `,
 
         espanol: `
@@ -1717,13 +1466,6 @@ function mostrarMensaje(idioma) {
             </button>
 
             <div id="mensaje-confirmacion" class="mensaje-confirmacion"></div>
-
-            <a class="enlace-informacion"
-               href="${enlaceInformacion}"
-               target="_blank"
-               rel="noopener">
-                Para más información, presione aquí
-            </a>
         `,
 
         portugues: `
@@ -1739,13 +1481,6 @@ function mostrarMensaje(idioma) {
             </button>
 
             <div id="mensaje-confirmacion" class="mensaje-confirmacion"></div>
-
-            <a class="enlace-informacion"
-               href="${enlaceInformacion}"
-               target="_blank"
-               rel="noopener">
-                Para mais informações, clique aqui
-            </a>
         `,
 
         deutsch: `
@@ -1761,13 +1496,6 @@ function mostrarMensaje(idioma) {
             </button>
 
             <div id="mensaje-confirmacion" class="mensaje-confirmacion"></div>
-
-            <a class="enlace-informacion"
-               href="${enlaceInformacion}"
-               target="_blank"
-               rel="noopener">
-                Für weitere Informationen klicken Sie hier.
-            </a>
         `
 
     };
@@ -1798,10 +1526,7 @@ function mostrarMensaje(idioma) {
     }
 }
 
-
-/* =====================================
-   GALERÍA: ABRIR Y CERRAR FOTOGRAFÍAS
-===================================== */
+/* GALERÍA: ABRIR Y CERRAR FOTOGRAFÍAS */
 
 function abrirFoto(url) {
 
@@ -1829,14 +1554,9 @@ function cerrarFoto(event) {
     document.getElementById("imagen-ampliada").src = "";
 }
 
-
-/* =====================================
-   ANIMACIONES AL DESPLAZARSE
-===================================== */
+/* ANIMACIONES AL DESPLAZARSE */
 
 document.addEventListener("DOMContentLoaded", function() {
-
-    iniciarFondoAnimado();
 
     actualizarContador();
 
@@ -1871,8 +1591,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
 });
 
-
-/* Cerrar visor con tecla ESC */
+/* CERRAR VISOR CON TECLA ESC */
 
 document.addEventListener("keydown", function(event) {
 
@@ -1882,6 +1601,12 @@ document.addEventListener("keydown", function(event) {
 
 });
 
+</script>
+
+<!-- CARGAR SERVICIO DE TRADUCCIÓN -->
+
+<script type="text/javascript"
+src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
 </script>
 
 </body>
