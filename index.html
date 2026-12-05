@@ -8,12 +8,13 @@
 
 <title>Junta de Vecinos Lican Ray Comuna</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
-/* =================================
+
+/* =====================================
    CONFIGURACIÓN GENERAL
-================================= */
+===================================== */
 
 * {
     margin: 0;
@@ -26,40 +27,35 @@ html {
 }
 
 body {
-    width: 100%;
-    min-height: 100vh;
-    background: transparent;
-    color: #252525;
     font-family: 'Poppins', sans-serif;
+    color: #222;
+    min-height: 100vh;
     position: relative;
     isolation: isolate;
+    background: transparent;
 }
+
+/* Fondo sin filtro blanco */
 
 body::before {
     content: "";
     position: fixed;
     inset: 0;
-    z-index: -2;
-    background: url("https://upload.wikimedia.org/wikipedia/commons/b/bb/Lago_Calafqu%C3%A9n_desde_la_Playa_Chica_de_Lican_Ray.jpg") center center / cover no-repeat;
-    pointer-events: none;
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
     z-index: -1;
-    background: rgba(245, 248, 250, 0.68);
-    pointer-events: none;
+    background-image: url("https://upload.wikimedia.org/wikipedia/commons/b/bb/Lago_Calafqu%C3%A9n_desde_la_Playa_Chica_de_Lican_Ray.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
-/* =================================
+/* =====================================
    NAVEGACIÓN
-================================= */
+===================================== */
 
 nav {
     position: sticky;
     top: 0;
+    z-index: 1000;
     width: 100%;
     min-height: 76px;
     display: flex;
@@ -68,364 +64,566 @@ nav {
     flex-wrap: wrap;
     gap: 8px;
     padding: 12px 4%;
-    background: #111111;
-    z-index: 1000;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+    background: #101010;
+    box-shadow: 0 5px 22px rgba(0,0,0,.3);
 }
 
 nav a {
-    color: #eeeeee;
+    color: #fff;
     text-decoration: none;
     font-size: 13px;
     font-weight: 600;
     padding: 11px 16px;
-    border-radius: 7px;
-    transition: all .25s ease;
+    border-radius: 8px;
+    transition: .3s ease;
 }
 
 nav a:hover {
-    color: white;
-    background: #7a1f1f;
+    background: #a32635;
+    color: #fff;
+    transform: translateY(-2px);
 }
 
-/* =================================
-   VECINOS DEL MUNDO
-================================= */
+/* =====================================
+   CAMPAÑA VECINOS DEL MUNDO
+===================================== */
 
 .vecinos-mundo {
-    width: 100%;
-    padding: 85px 25px;
-    background: rgba(9, 37, 49, 0.93);
+    position: relative;
+    overflow: hidden;
+    padding: 90px 25px;
     color: white;
     text-align: center;
+    background:
+        linear-gradient(125deg,
+        rgba(3,22,43,.96),
+        rgba(0,92,125,.91),
+        rgba(4,40,65,.96));
+}
+
+.vecinos-mundo::before,
+.vecinos-mundo::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(2px);
+}
+
+.vecinos-mundo::before {
+    width: 350px;
+    height: 350px;
+    top: -180px;
+    left: -100px;
+    background: rgba(0,190,220,.2);
+}
+
+.vecinos-mundo::after {
+    width: 400px;
+    height: 400px;
+    bottom: -250px;
+    right: -100px;
+    background: rgba(255,198,54,.12);
 }
 
 .vecinos-contenido {
+    position: relative;
+    z-index: 1;
     max-width: 1150px;
     margin: auto;
 }
 
 .vecinos-mundo h2 {
     font-family: 'Montserrat', sans-serif;
-    font-size: clamp(25px, 4vw, 42px);
-    font-weight: 800;
+    font-size: clamp(27px, 4.5vw, 47px);
+    font-weight: 900;
     line-height: 1.25;
-    margin: 0 auto 20px;
-    max-width: 950px;
-    letter-spacing: 0.5px;
+    margin-bottom: 22px;
+    text-shadow: 0 4px 15px rgba(0,0,0,.4);
 }
 
 .vecinos-descripcion {
+    max-width: 780px;
+    margin: auto auto 42px;
     font-size: 16px;
-    line-height: 1.8;
-    color: #dcebef;
-    max-width: 750px;
-    margin: 0 auto 40px;
+    line-height: 1.9;
+    color: #e3f7ff;
 }
 
-/* =================================
-   SELECTOR DE IDIOMAS
-================================= */
+/* =====================================
+   BOTONES DE IDIOMAS
+===================================== */
 
 .idiomas-botones {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 16px;
-    align-items: stretch;
     max-width: 1000px;
-    margin: 0 auto;
+    margin: auto;
 }
 
 .idioma-boton {
+    min-height: 68px;
+    padding: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 11px;
-    min-height: 66px;
-    padding: 14px 16px;
-    border: 1px solid rgba(255,255,255,0.35);
-    border-radius: 12px;
-    background: rgba(255,255,255,0.12);
-    color: #ffffff;
+    gap: 10px;
+    color: white;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 13px;
     font-family: 'Montserrat', sans-serif;
-    font-size: 16px;
     font-weight: 800;
+    font-size: 15px;
     cursor: pointer;
-    transition: .25s ease;
+    transition: .3s ease;
 }
 
 .idioma-boton:hover {
-    background: rgba(255,255,255,0.24);
-    border-color: #ffdc65;
-    transform: translateY(-4px);
-}
-
-.idioma-boton:focus-visible {
-    outline: 3px solid #ffdc65;
-    outline-offset: 3px;
+    background: #f1c84a;
+    color: #132b3c;
+    transform: translateY(-5px) scale(1.025);
+    box-shadow: 0 10px 28px rgba(0,0,0,.25);
 }
 
 .bandera {
-    font-family: 'Poppins', sans-serif;
-    font-size: 28px;
-    line-height: 1;
+    font-size: 27px;
 }
 
-/* =================================
-   MENSAJE EN EL IDIOMA SELECCIONADO
-================================= */
+/* =====================================
+   MENSAJES TRADUCIDOS
+===================================== */
 
 .mensaje-idioma {
     display: none;
     max-width: 900px;
     margin: 35px auto 0;
     padding: 35px;
-    background: rgba(255,255,255,0.10);
-    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(0,0,0,.25);
+    border: 1px solid rgba(255,255,255,.25);
     border-radius: 18px;
-    text-align: center;
+    backdrop-filter: blur(8px);
 }
 
 .mensaje-idioma.visible {
     display: block;
-    animation: aparecerMensaje .4s ease;
+    animation: aparecer .55s cubic-bezier(.2,.8,.2,1);
 }
 
 .mensaje-idioma p {
-    font-size: 17px;
-    line-height: 1.9;
     color: white;
-    margin-bottom: 22px;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 24px;
 }
-
-.mensaje-idioma .enlace-informacion {
-    color: #ffdc76;
-    font-weight: 700;
-    text-decoration: underline;
-}
-
-/* BOTÓN DE FIRMA */
 
 .boton-firmar {
     display: inline-block;
-    width: auto;
-    max-width: 100%;
     padding: 19px 35px;
-    border: none;
+    border: 2px solid #ffe58a;
     border-radius: 12px;
-    background: #f3c536;
+    background: linear-gradient(135deg,#ffe36b,#ffad22);
     color: #172b35;
     font-family: 'Montserrat', sans-serif;
     font-size: 16px;
-    font-weight: 800;
+    font-weight: 900;
     cursor: pointer;
-    box-shadow: 0 7px 20px rgba(0,0,0,0.25);
-    transition: .25s ease;
+    box-shadow: 0 0 0 rgba(255,203,54,0);
+    transition: .3s ease;
+    animation: pulsoBoton 2.5s infinite;
 }
 
 .boton-firmar:hover:not(:disabled) {
-    background: #ffdc65;
-    transform: translateY(-4px);
-    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 10px 30px rgba(255,191,44,.35);
 }
 
 .boton-firmar:disabled {
-    background: #a8b5b9;
-    color: #26363b;
+    opacity: .65;
     cursor: not-allowed;
+    animation: none;
 }
 
 .mensaje-confirmacion {
     display: none;
-    margin-top: 18px;
-    color: #a8f2c5;
-    font-size: 14px;
-    font-weight: 600;
+    margin-top: 20px;
+    color: #aaffc9;
+    font-weight: 700;
 }
 
 .mensaje-confirmacion.visible {
     display: block;
 }
 
-/* =================================
-   ANIMACIÓN DEL MENSAJE
-================================= */
-
-@keyframes aparecerMensaje {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* =================================
-   EMBLEMA Y CONTADOR SUPERPUESTO
-================================= */
+/* =====================================
+   EMBLEMA Y CONTADOR
+===================================== */
 
 .emblema-firmas {
-    width: 100%;
-    padding: 35px 2.5% 75px;
+    padding: 65px 20px 85px;
     display: flex;
     justify-content: center;
-    align-items: center;
-    background: rgba(255,255,255,0.12);
+    background: rgba(3,20,35,.22);
 }
 
 .emblema-contenedor {
     position: relative;
-    width: min(98vw, 1250px);
+    width: min(94vw, 1050px);
     aspect-ratio: 1 / 1;
     overflow: hidden;
     border-radius: 50%;
-    filter: drop-shadow(0 18px 35px rgba(0,0,0,0.28));
+    border: 8px solid #e9c75e;
+    box-shadow:
+        0 0 0 5px rgba(255,255,255,.8),
+        0 0 45px rgba(255,202,55,.5),
+        0 25px 65px rgba(0,0,0,.4);
+    animation: entradaEmblema 1.2s ease both;
 }
 
 .emblema-imagen {
-    display: block;
     width: 100%;
     height: 100%;
+    display: block;
     object-fit: cover;
 }
 
+/* Banda del contador */
+
 .emblema-contador {
     position: absolute;
-    left: 5%;
-    top: 55%;
-    width: 90%;
-    min-height: 15%;
-    padding: 12px 10px;
+    top: 52%;
+    left: 0;
+    width: 100%;
+    min-height: 25%;
+    padding: 18px 10px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 4px;
     text-align: center;
-    background: rgba(7, 34, 62, 0.98);
-    border-top: 2px solid rgba(230, 192, 112, 0.95);
-    border-bottom: 2px solid rgba(230, 192, 112, 0.95);
-    color: #ffffff;
-    text-shadow: 0 3px 8px rgba(0,0,0,0.7);
+    gap: 7px;
+
+    color: white;
+    background:
+        linear-gradient(110deg,
+        rgba(0,35,82,.97),
+        rgba(0,119,172,.97),
+        rgba(0,43,93,.97));
+
+    border-top: 4px solid #ffdb66;
+    border-bottom: 4px solid #ffdb66;
+
+    box-shadow:
+        0 0 25px rgba(0,0,0,.4),
+        0 0 25px rgba(255,209,77,.2);
+
+    backdrop-filter: blur(5px);
+}
+
+.emblema-contador::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255,255,255,.2) 48%,
+        transparent 72%
+    );
+    background-size: 220% 100%;
+    animation: brillo 4s linear infinite;
 }
 
 .emblema-contador-numero {
+    position: relative;
+    z-index: 1;
     font-family: 'Montserrat', sans-serif;
-    font-size: clamp(22px, 5.2vw, 62px);
-    line-height: 1.12;
-    font-weight: 800;
-    color: #ffdc83;
-    letter-spacing: 1px;
+    font-size: clamp(25px, 6vw, 75px);
+    font-weight: 900;
+    color: #ffe27b;
+    text-shadow:
+        0 3px 0 #986b10,
+        0 0 20px rgba(255,220,100,.5);
+    line-height: 1.1;
 }
 
 .emblema-contador-meta {
+    position: relative;
+    z-index: 1;
     font-family: 'Montserrat', sans-serif;
-    font-size: clamp(10px, 1.8vw, 19px);
-    font-weight: 700;
-    letter-spacing: 1.5px;
+    font-size: clamp(10px, 2vw, 22px);
+    font-weight: 900;
+    letter-spacing: 2px;
 }
 
 .emblema-contador-porcentaje {
-    font-size: clamp(9px, 1.35vw, 15px);
-    font-weight: 600;
+    position: relative;
+    z-index: 1;
+    font-size: clamp(9px, 1.5vw, 16px);
+    font-weight: 700;
+    color: #c9f6ff;
 }
 
-/* =================================
-   ENCABEZADO
-================================= */
+/* Barra de progreso */
+
+.progreso-contenedor {
+    position: relative;
+    z-index: 1;
+    width: 72%;
+    height: 10px;
+    margin-top: 5px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255,255,255,.2);
+    border: 1px solid rgba(255,255,255,.4);
+}
+
+.progreso-barra {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#ffb52d,#fff09b);
+    box-shadow: 0 0 15px #ffda62;
+    transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+/* =====================================
+   GALERÍA DEL LAGO
+===================================== */
+
+.galeria {
+    padding: 85px 5%;
+    background: rgba(4,28,43,.94);
+    color: white;
+}
+
+.galeria-encabezado {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 45px;
+}
+
+.galeria-encabezado h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(27px,4vw,42px);
+    color: #ffdc75;
+    margin-bottom: 14px;
+}
+
+.galeria-encabezado p {
+    color: #d5e8ef;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.galeria-grid {
+    max-width: 1450px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 24px;
+}
+
+.foto-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 280px;
+    height: 330px;
+    border-radius: 17px;
+    background: #123344;
+    box-shadow: 0 12px 30px rgba(0,0,0,.3);
+    cursor: pointer;
+    transition: transform .45s ease, box-shadow .45s ease;
+}
+
+.foto-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 20px 40px rgba(0,0,0,.45);
+}
+
+.foto-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .8s cubic-bezier(.2,.8,.2,1);
+}
+
+.foto-card:hover img {
+    transform: scale(1.12);
+}
+
+.foto-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.8),
+        transparent 65%
+    );
+    pointer-events: none;
+}
+
+.foto-titulo {
+    position: absolute;
+    z-index: 2;
+    bottom: 22px;
+    left: 22px;
+    right: 22px;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.7);
+}
+
+.galeria-nota {
+    text-align: center;
+    margin-top: 35px;
+    color: #a9c5d0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.galeria-nota a {
+    color: #ffdc75;
+}
+
+/* =====================================
+   VISOR DE FOTOGRAFÍAS
+===================================== */
+
+.visor {
+    display: none;
+    position: fixed;
+    z-index: 3000;
+    inset: 0;
+    padding: 25px;
+    background: rgba(0,0,0,.93);
+    align-items: center;
+    justify-content: center;
+}
+
+.visor.activo {
+    display: flex;
+    animation: aparecer .25s ease;
+}
+
+.visor img {
+    max-width: 95%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.5);
+}
+
+.visor-cerrar {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 42px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.visor-cerrar:hover {
+    color: #ffdc75;
+    transform: scale(1.15);
+}
+
+/* =====================================
+   ENCABEZADO PRINCIPAL
+===================================== */
 
 .encabezado {
-    width: 100%;
-    padding: 85px 25px 65px;
+    padding: 85px 25px 70px;
     text-align: center;
-    background: rgba(255,255,255,0.94);
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(5px);
 }
 
 .encabezado h1 {
     font-family: 'Montserrat', sans-serif;
-    font-size: clamp(32px, 4.5vw, 56px);
-    font-weight: 800;
+    font-size: clamp(32px,5vw,58px);
     color: #7a1f1f;
+    font-weight: 900;
     line-height: 1.2;
-    letter-spacing: -1.5px;
     margin-bottom: 18px;
 }
 
 .encabezado p {
-    max-width: 700px;
+    max-width: 750px;
     margin: auto;
-    color: #777777;
+    color: #666;
     font-size: 16px;
     line-height: 1.8;
 }
 
 .detalle {
-    width: 65px;
-    height: 4px;
-    background: #c7b27a;
-    margin: 25px auto 0;
+    width: 75px;
+    height: 5px;
+    margin: 28px auto 0;
     border-radius: 20px;
+    background: linear-gradient(90deg,#8c2532,#e7c15b);
 }
 
-/* =================================
+/* =====================================
    CONTENIDO PRINCIPAL
-================================= */
+===================================== */
 
 .contenedor {
-    width: 100%;
     max-width: 1500px;
     margin: auto;
-    padding: 65px 5% 85px;
+    padding: 70px 5% 90px;
 }
 
 .seccion-titulo {
     text-align: center;
     margin-bottom: 45px;
+    padding: 25px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.93);
 }
 
 .seccion-titulo h2 {
     font-family: 'Montserrat', sans-serif;
-    font-size: clamp(27px, 3vw, 36px);
-    color: #252525;
+    font-size: clamp(27px,3.5vw,39px);
+    color: #282828;
     margin-bottom: 12px;
 }
 
 .seccion-titulo p {
-    color: #888888;
+    color: #777;
     font-size: 14px;
 }
 
-/* =================================
-   TARJETAS
-================================= */
-
 .bloques {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 25px;
-    align-items: stretch;
 }
 
 .bloque {
-    position: relative;
-    background: rgba(255,255,255,0.95);
     padding: 38px;
-    border-radius: 13px;
-    border: 1px solid #eeeeee;
-    box-shadow: 0 5px 22px rgba(0,0,0,0.045);
-    color: #555555;
-    font-size: 16px;
-    line-height: 1.9;
-    text-align: left;
+    border-radius: 15px;
+    background: rgba(255,255,255,.96);
+    border: 1px solid rgba(255,255,255,.8);
+    box-shadow: 0 10px 30px rgba(0,0,0,.13);
+    color: #4d4d4d;
+    font-size: 15px;
+    line-height: 1.95;
     opacity: 0;
-    transform: translateY(25px);
+    transform: translateY(35px);
     transition:
-        opacity .7s ease,
-        transform .7s ease,
-        box-shadow .3s ease;
+        opacity .8s ease,
+        transform .8s cubic-bezier(.2,.8,.2,1),
+        box-shadow .35s ease;
 }
 
 .bloque.visible {
@@ -434,23 +632,22 @@ nav a:hover {
 }
 
 .bloque:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 32px rgba(0,0,0,0.09);
+    transform: translateY(-6px);
+    box-shadow: 0 17px 38px rgba(0,0,0,.18);
 }
 
 .bloque:last-child {
     grid-column: 1 / -1;
 }
 
-/* =================================
+/* =====================================
    FOOTER
-================================= */
+===================================== */
 
 footer {
-    width: 100%;
-    background: #111111;
-    color: white;
     padding: 55px 7% 25px;
+    color: white;
+    background: #101010;
     font-size: 14px;
 }
 
@@ -466,14 +663,13 @@ footer {
     gap: 25px;
     margin-bottom: 20px;
     line-height: 1.8;
-    color: #dddddd;
+    color: #ddd;
 }
 
 .footer-linea a {
-    color: #c7b27a;
+    color: #e5c76e;
     text-decoration: none;
-    font-weight: 600;
-    transition: .25s ease;
+    font-weight: 700;
 }
 
 .footer-linea a:hover {
@@ -481,38 +677,71 @@ footer {
 }
 
 .linea-footer {
-    width: 100%;
     height: 1px;
-    background: white;
+    width: 100%;
     margin: 35px 0;
-    opacity: .15;
+    background: rgba(255,255,255,.2);
 }
 
 .footer-abajo {
     text-align: center;
-    color: #888888;
+    color: #999;
     font-size: 12px;
     line-height: 1.8;
 }
 
-/* =================================
+/* =====================================
+   ANIMACIONES
+===================================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulsoBoton {
+    0%,100% {
+        box-shadow: 0 0 0 0 rgba(255,202,54,.3);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(255,202,54,0);
+    }
+}
+
+@keyframes brillo {
+    from {
+        background-position: 120% 0;
+    }
+    to {
+        background-position: -120% 0;
+    }
+}
+
+@keyframes entradaEmblema {
+    from {
+        opacity: 0;
+        transform: scale(.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =====================================
    TABLETS
-================================= */
+===================================== */
 
-@media (max-width: 850px) {
+@media(max-width: 900px) {
 
-    nav {
-        padding: 10px 12px;
-        gap: 3px;
-    }
-
-    nav a {
-        font-size: 12px;
-        padding: 9px 10px;
-    }
-
-    .contenedor {
-        padding: 55px 4% 65px;
+    .galeria-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
     }
 
     .bloques {
@@ -520,67 +749,25 @@ footer {
     }
 
     .bloque {
-        padding: 30px;
-        font-size: 15px;
-    }
-
-    .idiomas-botones {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 15px;
+        padding: 28px;
     }
 }
 
-/* =================================
+/* =====================================
    CELULARES
-================================= */
+===================================== */
 
-@media (max-width: 600px) {
+@media(max-width: 600px) {
 
     nav {
         position: relative;
-        padding: 9px 5px;
+        padding: 10px 5px;
         gap: 2px;
     }
 
     nav a {
         font-size: 10px;
         padding: 8px 7px;
-    }
-
-    .encabezado {
-        padding: 65px 20px 50px;
-    }
-
-    .encabezado h1 {
-        font-size: 32px;
-    }
-
-    .encabezado p {
-        font-size: 14px;
-    }
-
-    .contenedor {
-        padding: 45px 17px 55px;
-    }
-
-    .seccion-titulo {
-        margin-bottom: 30px;
-    }
-
-    .seccion-titulo h2 {
-        font-size: 27px;
-    }
-
-    .bloques {
-        grid-template-columns: 1fr;
-        gap: 17px;
-    }
-
-    .bloque {
-        grid-column: auto !important;
-        padding: 25px 23px;
-        font-size: 14px;
-        line-height: 1.85;
     }
 
     .vecinos-mundo {
@@ -592,23 +779,18 @@ footer {
     }
 
     .idiomas-botones {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2,minmax(0,1fr));
         gap: 10px;
     }
 
     .idioma-boton {
-        min-height: 60px;
-        gap: 8px;
-        padding: 12px 8px;
-        font-size: 13px;
-    }
-
-    .bandera {
-        font-size: 24px;
+        min-height: 58px;
+        font-size: 12px;
+        padding: 10px 6px;
     }
 
     .mensaje-idioma {
-        padding: 23px 18px;
+        padding: 23px 16px;
     }
 
     .mensaje-idioma p {
@@ -616,42 +798,92 @@ footer {
     }
 
     .boton-firmar {
-        padding: 17px 20px;
-        font-size: 14px;
+        padding: 16px 18px;
+        font-size: 13px;
     }
 
     .emblema-firmas {
-        padding: 18px 1% 45px;
+        padding: 40px 10px 55px;
+    }
+
+    .emblema-contenedor {
+        width: 96vw;
+        border-width: 5px;
     }
 
     .emblema-contador {
-        top: 55%;
-        min-height: 15%;
-        padding: 6px 4px;
-        gap: 2px;
+        top: 52%;
+        min-height: 25%;
+        padding: 7px 4px;
+        gap: 3px;
+        border-width: 2px;
     }
 
     .emblema-contador-numero {
-        font-size: clamp(18px, 5.5vw, 32px);
+        font-size: clamp(19px,6vw,34px);
     }
 
     .emblema-contador-meta {
-        font-size: clamp(8px, 2vw, 12px);
+        font-size: clamp(8px,2vw,12px);
+        letter-spacing: 1px;
     }
 
     .emblema-contador-porcentaje {
-        font-size: clamp(7px, 1.6vw, 10px);
+        font-size: 8px;
+    }
+
+    .progreso-contenedor {
+        height: 6px;
+    }
+
+    .galeria {
+        padding: 60px 18px;
+    }
+
+    .galeria-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .foto-card {
+        height: 260px;
+        min-height: 230px;
+    }
+
+    .encabezado {
+        padding: 60px 18px 50px;
+    }
+
+    .encabezado h1 {
+        font-size: 32px;
+    }
+
+    .encabezado p {
+        font-size: 14px;
+    }
+
+    .contenedor {
+        padding: 45px 17px 60px;
+    }
+
+    .bloques {
+        grid-template-columns: 1fr;
+    }
+
+    .bloque {
+        grid-column: auto !important;
+        padding: 24px 21px;
+        font-size: 14px;
     }
 
     footer {
-        padding: 40px 23px 22px;
+        padding: 40px 22px 22px;
     }
 
     .footer-linea {
         flex-direction: column;
         align-items: flex-start;
         gap: 7px;
-        margin-bottom: 22px;
     }
 
     .footer-abajo {
@@ -659,23 +891,16 @@ footer {
     }
 }
 
-/* =================================
-   ACCESIBILIDAD
-================================= */
+/* Menos movimiento si el usuario lo solicita */
 
-@media (prefers-reduced-motion: reduce) {
-
-    html {
-        scroll-behavior: auto;
-    }
-
-    .bloque,
-    .boton-firmar {
-        transition: none;
-    }
-
-    .mensaje-idioma.visible {
-        animation: none;
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
     }
 }
 
@@ -684,9 +909,9 @@ footer {
 
 <body>
 
-<!-- =================================
-     NAVEGACIÓN
-================================= -->
+<!-- =====================================
+     MENÚ
+===================================== -->
 
 <nav>
     <a href="/">Inicio</a>
@@ -698,9 +923,10 @@ footer {
     <a href="/Soporte tecnico/">Soporte técnico</a>
 </nav>
 
-<!-- =================================
-     VECINOS DEL MUNDO
-================================= -->
+
+<!-- =====================================
+     CAMPAÑA VECINOS DEL MUNDO
+===================================== -->
 
 <section class="vecinos-mundo" id="vecinos-del-mundo">
 
@@ -715,58 +941,48 @@ footer {
 
         <div class="idiomas-botones">
 
-            <button type="button" class="idioma-boton"
-                    onclick="mostrarMensaje('ingles')"
-                    aria-label="Ver mensaje en inglés">
-                <span class="bandera" aria-hidden="true">🇺🇸</span>
-                <span>ENGLISH</span>
+            <button class="idioma-boton" onclick="mostrarMensaje('ingles')">
+                <span class="bandera">🇺🇸</span>
+                ENGLISH
             </button>
 
-            <button type="button" class="idioma-boton"
-                    onclick="mostrarMensaje('espanol')"
-                    aria-label="Ver mensaje en español">
-                <span class="bandera" aria-hidden="true">🇪🇸</span>
-                <span>ESPAÑOL</span>
+            <button class="idioma-boton" onclick="mostrarMensaje('espanol')">
+                <span class="bandera">🇪🇸</span>
+                ESPAÑOL
             </button>
 
-            <button type="button" class="idioma-boton"
-                    onclick="mostrarMensaje('portugues')"
-                    aria-label="Ver mensagem em português">
-                <span class="bandera" aria-hidden="true">🇧🇷</span>
-                <span>PORTUGUÊS</span>
+            <button class="idioma-boton" onclick="mostrarMensaje('portugues')">
+                <span class="bandera">🇧🇷</span>
+                PORTUGUÊS
             </button>
 
-            <button type="button" class="idioma-boton"
-                    onclick="mostrarMensaje('deutsch')"
-                    aria-label="Nachricht auf Deutsch anzeigen">
-                <span class="bandera" aria-hidden="true">🇩🇪</span>
-                <span>DEUTSCH</span>
+            <button class="idioma-boton" onclick="mostrarMensaje('deutsch')">
+                <span class="bandera">🇩🇪</span>
+                DEUTSCH
             </button>
 
         </div>
 
-        <div id="mensaje-idioma"
-             class="mensaje-idioma"
-             aria-live="polite">
-        </div>
+        <div id="mensaje-idioma" class="mensaje-idioma" aria-live="polite"></div>
 
     </div>
 
 </section>
 
-<!-- =================================
-     EMBLEMA DE LA JUNTA CON CONTADOR
-     El contador aparece encima de la imagen.
-================================= -->
 
-<section class="emblema-firmas"
-         aria-label="Emblema de la Junta de Vecinos con contador de firmas">
+<!-- =====================================
+     EMBLEMA CON CONTADOR
+===================================== -->
+
+<section class="emblema-firmas">
 
     <div class="emblema-contenedor">
 
-        <img class="emblema-imagen"
-             src="IMG_9162.jpg"
-             alt="Emblema de la Junta de Vecinos Lican Ray Comuna">
+        <img
+            class="emblema-imagen"
+            src="IMG_9162.jpg"
+            alt="Emblema de la Junta de Vecinos Lican Ray Comuna"
+        >
 
         <div class="emblema-contador">
 
@@ -778,9 +994,12 @@ footer {
                 FIRMAS RECOLECTADAS
             </div>
 
-            <div class="emblema-contador-porcentaje"
-                 id="porcentaje-emblema">
+            <div class="emblema-contador-porcentaje" id="porcentaje-emblema">
                 0% DE LA META COMPLETADA
+            </div>
+
+            <div class="progreso-contenedor">
+                <div class="progreso-barra" id="progreso-barra"></div>
             </div>
 
         </div>
@@ -789,9 +1008,159 @@ footer {
 
 </section>
 
-<!-- =================================
-     ENCABEZADO
-================================= -->
+
+<!-- =====================================
+     GALERÍA DEL LAGO CALAFQUÉN
+===================================== -->
+
+<section class="galeria" id="galeria">
+
+    <div class="galeria-encabezado">
+
+        <h2>LA BELLEZA DE NUESTRO LAGO</h2>
+
+        <p>
+            El Lago Calafquén es parte de nuestra identidad, nuestro patrimonio
+            natural y el entorno que debemos proteger para las futuras generaciones.
+        </p>
+
+    </div>
+
+    <div class="galeria-grid">
+
+        <div class="foto-card"
+             onclick="abrirFoto(this.querySelector('img').src)"
+             tabindex="0"
+             role="button"
+             aria-label="Ampliar fotografía del Lago Calafquén">
+
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Lago%20Calafqu%C3%A9n%20desde%20la%20Playa%20Chica%20de%20Lican%20Ray.jpg?width=1100"
+                alt="Lago Calafquén desde Playa Chica de Lican Ray"
+                loading="lazy"
+            >
+
+            <div class="foto-titulo">Playa Chica · Lican Ray</div>
+
+        </div>
+
+
+        <div class="foto-card"
+             onclick="abrirFoto(this.querySelector('img').src)"
+             tabindex="0"
+             role="button"
+             aria-label="Ampliar fotografía del lago y volcán">
+
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Lago%20Calafqu%C3%A9n%20y%20Volc%C3%A1n%20Lan%C3%ADn.jpg?width=1100"
+                alt="Lago Calafquén y volcán Lanín"
+                loading="lazy"
+            >
+
+            <div class="foto-titulo">Lago Calafquén y Volcán Lanín</div>
+
+        </div>
+
+
+        <div class="foto-card"
+             onclick="abrirFoto(this.querySelector('img').src)"
+             tabindex="0"
+             role="button"
+             aria-label="Ampliar fotografía de Lican Ray">
+
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Lago%20calafquen%20en%20Lican%20Ray.JPG?width=1100"
+                alt="Vista del Lago Calafquén en Lican Ray"
+                loading="lazy"
+            >
+
+            <div class="foto-titulo">Paisajes de Lican Ray</div>
+
+        </div>
+
+
+        <div class="foto-card"
+             onclick="abrirFoto(this.querySelector('img').src)"
+             tabindex="0"
+             role="button"
+             aria-label="Ampliar fotografía del Lago Calafquén">
+
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Lago%20Calafqu%C3%A9n%201.jpg?width=1100"
+                alt="Vista panorámica del Lago Calafquén"
+                loading="lazy"
+            >
+
+            <div class="foto-titulo">Panorámica del lago</div>
+
+        </div>
+
+
+        <div class="foto-card"
+             onclick="abrirFoto(this.querySelector('img').src)"
+             tabindex="0"
+             role="button"
+             aria-label="Ampliar fotografía de Coñaripe">
+
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Lago%20Calafquen%20en%20Licanray%20%284%29.jpg?width=1100"
+                alt="Lago Calafquén en Lican Ray"
+                loading="lazy"
+            >
+
+            <div class="foto-titulo">Ribera del Lago Calafquén</div>
+
+        </div>
+
+
+        <div class="foto-card"
+             onclick="abrirFoto(this.querySelector('img').src)"
+             tabindex="0"
+             role="button"
+             aria-label="Ampliar fotografía del lago">
+
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Lago%20Calafquen.jpg?width=1100"
+                alt="Paisaje del Lago Calafquén"
+                loading="lazy"
+            >
+
+            <div class="foto-titulo">Nuestro patrimonio natural</div>
+
+        </div>
+
+    </div>
+
+    <p class="galeria-nota">
+        Fotografías de Wikimedia Commons. Consulta sus autores y licencias:
+        <a href="https://commons.wikimedia.org/wiki/Category:Calafqu%C3%A9n_Lake"
+           target="_blank" rel="noopener">
+            Wikimedia Commons · Lago Calafquén
+        </a>.
+    </p>
+
+</section>
+
+
+<!-- VISOR DE FOTOGRAFÍAS -->
+
+<div class="visor" id="visor" onclick="cerrarFoto(event)">
+
+    <button class="visor-cerrar"
+            type="button"
+            onclick="cerrarFoto()"
+            aria-label="Cerrar fotografía">
+        &times;
+    </button>
+
+    <img id="imagen-ampliada" src="" alt="Fotografía ampliada del Lago Calafquén">
+
+</div>
+
+
+<!-- =====================================
+     ENCABEZADO PRINCIPAL
+===================================== -->
 
 <header class="encabezado">
 
@@ -806,9 +1175,10 @@ footer {
 
 </header>
 
-<!-- =================================
-     CONTENIDO PRINCIPAL
-================================= -->
+
+<!-- =====================================
+     QUIÉNES SOMOS
+===================================== -->
 
 <main class="contenedor">
 
@@ -846,9 +1216,10 @@ footer {
 
 </main>
 
-<!-- =================================
+
+<!-- =====================================
      FOOTER
-================================= -->
+===================================== -->
 
 <footer>
 
@@ -882,27 +1253,23 @@ footer {
 
 </footer>
 
-<!-- =================================
+
+<!-- =====================================
      JAVASCRIPT
-================================= -->
+===================================== -->
 
 <script>
 
-/* =================================
-   CONFIGURACIÓN DEL CONTADOR
-================================= */
-
 const META_FIRMAS = 100000;
-
 const CLAVE_CONTADOR = "firmasLagoCalafquen";
 const CLAVE_SESION = "firmaLagoCalafquenSesion";
 
 let idiomaActual = "espanol";
 
 
-/* =================================
-   ACTUALIZAR CONTADOR Y PORCENTAJE
-================================= */
+/* =====================================
+   CONTADOR ANIMADO
+===================================== */
 
 function actualizarContador() {
 
@@ -910,32 +1277,63 @@ function actualizarContador() {
 
     firmas = Math.max(0, Math.floor(firmas));
 
-    const porcentaje = Math.min(
-        (firmas / META_FIRMAS) * 100,
-        100
-    );
+    const porcentaje = Math.min((firmas / META_FIRMAS) * 100, 100);
 
-    const porcentajeTexto = porcentaje.toLocaleString("es-CL", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    }) + "% DE LA META COMPLETADA";
+    const numero = document.getElementById("numero-firmas-emblema");
+    const textoPorcentaje = document.getElementById("porcentaje-emblema");
+    const barra = document.getElementById("progreso-barra");
 
-    const numeroEmblema = document.getElementById("numero-firmas-emblema");
-    const porcentajeEmblema = document.getElementById("porcentaje-emblema");
+    if (!numero) return;
 
-    if (numeroEmblema) {
-        numeroEmblema.textContent = firmas.toLocaleString("es-CL");
+    const valorAnterior = Number(numero.dataset.valor || 0);
+
+    const duracion = 1100;
+    const inicio = performance.now();
+
+    function animarNumero(tiempo) {
+
+        const progreso = Math.min((tiempo - inicio) / duracion, 1);
+
+        /* Suavizado cúbico */
+
+        const suavizado = 1 - Math.pow(1 - progreso, 3);
+
+        const valorActual = Math.round(
+            valorAnterior + (firmas - valorAnterior) * suavizado
+        );
+
+        numero.textContent = valorActual.toLocaleString("es-CL");
+
+        if (progreso < 1) {
+            requestAnimationFrame(animarNumero);
+        } else {
+            numero.textContent = firmas.toLocaleString("es-CL");
+        }
     }
 
-    if (porcentajeEmblema) {
-        porcentajeEmblema.textContent = porcentajeTexto;
+    requestAnimationFrame(animarNumero);
+
+    numero.dataset.valor = firmas;
+
+    if (textoPorcentaje) {
+        textoPorcentaje.textContent =
+            porcentaje.toLocaleString("es-CL", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }) + "% DE LA META COMPLETADA";
+    }
+
+    if (barra) {
+        requestAnimationFrame(() => {
+            barra.style.width = porcentaje + "%";
+        });
     }
 }
 
 
-/* =================================
-   MENSAJES DE CONFIRMACIÓN
-================================= */
+/* =====================================
+   TEXTOS DE CONFIRMACIÓN
+===================================== */
 
 const mensajesConfirmacion = {
 
@@ -962,31 +1360,36 @@ const mensajesConfirmacion = {
 };
 
 
-/* =================================
+/* =====================================
    REGISTRAR FIRMA
-================================= */
+===================================== */
 
 function registrarFirma() {
 
-    const yaFirmo = sessionStorage.getItem(CLAVE_SESION);
     const mensaje = document.getElementById("mensaje-confirmacion");
     const boton = document.getElementById("boton-firmar");
 
-    if (yaFirmo) {
+    if (sessionStorage.getItem(CLAVE_SESION)) {
 
         if (mensaje) {
             mensaje.textContent = mensajesConfirmacion[idiomaActual].repetido;
             mensaje.classList.add("visible");
         }
 
-        if (boton) {
-            boton.disabled = true;
-        }
+        if (boton) boton.disabled = true;
 
         return;
     }
 
     let firmas = Number(localStorage.getItem(CLAVE_CONTADOR)) || 0;
+
+    if (firmas >= META_FIRMAS) {
+        if (mensaje) {
+            mensaje.textContent = "La meta de firmas ya se ha alcanzado.";
+            mensaje.classList.add("visible");
+        }
+        return;
+    }
 
     firmas++;
 
@@ -995,9 +1398,7 @@ function registrarFirma() {
 
     actualizarContador();
 
-    if (boton) {
-        boton.disabled = true;
-    }
+    if (boton) boton.disabled = true;
 
     if (mensaje) {
         mensaje.textContent = mensajesConfirmacion[idiomaActual].exito;
@@ -1006,9 +1407,9 @@ function registrarFirma() {
 }
 
 
-/* =================================
-   MENSAJES EN CUATRO IDIOMAS
-================================= */
+/* =====================================
+   CAMBIO DE IDIOMA
+===================================== */
 
 function mostrarMensaje(idioma) {
 
@@ -1020,80 +1421,67 @@ function mostrarMensaje(idioma) {
             <p>
                 Citizens of the world, we invite you to digitally sign our
                 campaign to protect Lake Calafquén. To sign, simply press
-                the button below that says "PRESS HERE TO SIGN".
+                the button below.
             </p>
 
-            <button id="boton-firmar"
-                    class="boton-firmar"
+            <button id="boton-firmar" class="boton-firmar"
                     onclick="registrarFirma()">
                 PRESS HERE TO SIGN
             </button>
 
-            <div id="mensaje-confirmacion"
-                 class="mensaje-confirmacion"></div>
+            <div id="mensaje-confirmacion" class="mensaje-confirmacion"></div>
         `,
 
         espanol: `
             <p>
                 Vecinos del mundo, los invitamos a firmar digitalmente por
                 una campaña para proteger nuestro Lago Calafquén. Para firmar,
-                solo tiene que presionar el botón de abajo que dice
-                "PRESIONE AQUÍ PARA FIRMAR".
+                solo tiene que presionar el botón de abajo.
             </p>
 
-            <button id="boton-firmar"
-                    class="boton-firmar"
+            <button id="boton-firmar" class="boton-firmar"
                     onclick="registrarFirma()">
                 PRESIONE AQUÍ PARA FIRMAR
             </button>
 
-            <div id="mensaje-confirmacion"
-                 class="mensaje-confirmacion"></div>
+            <div id="mensaje-confirmacion" class="mensaje-confirmacion"></div>
         `,
 
         portugues: `
             <p>
                 Cidadãos do mundo, convidamos vocês a assinar digitalmente
                 nossa campanha para proteger o Lago Calafquén. Para assinar,
-                basta pressionar o botão abaixo com a mensagem
-                "CLIQUE AQUI PARA ASSINAR".
+                basta pressionar o botão abaixo.
             </p>
 
-            <button id="boton-firmar"
-                    class="boton-firmar"
+            <button id="boton-firmar" class="boton-firmar"
                     onclick="registrarFirma()">
                 CLIQUE AQUI PARA ASSINAR
             </button>
 
-            <div id="mensaje-confirmacion"
-                 class="mensaje-confirmacion"></div>
+            <div id="mensaje-confirmacion" class="mensaje-confirmacion"></div>
         `,
 
         deutsch: `
             <p>
                 Menschen auf der ganzen Welt: Wir laden euch ein, unsere
                 Kampagne zum Schutz des Lago Calafquén digital zu unterzeichnen.
-                Um zu unterschreiben, klickt einfach auf die Schaltfläche
-                "HIER UNTERSCHREIBEN".
+                Um zu unterschreiben, klickt einfach auf die Schaltfläche unten.
             </p>
 
-            <button id="boton-firmar"
-                    class="boton-firmar"
+            <button id="boton-firmar" class="boton-firmar"
                     onclick="registrarFirma()">
                 HIER UNTERSCHREIBEN
             </button>
 
-            <div id="mensaje-confirmacion"
-                 class="mensaje-confirmacion"></div>
+            <div id="mensaje-confirmacion" class="mensaje-confirmacion"></div>
         `
 
     };
 
     const caja = document.getElementById("mensaje-idioma");
 
-    if (!mensajes[idioma] || !caja) {
-        return;
-    }
+    if (!caja || !mensajes[idioma]) return;
 
     caja.innerHTML = mensajes[idioma];
 
@@ -1103,16 +1491,12 @@ function mostrarMensaje(idioma) {
 
     caja.classList.add("visible");
 
-    /* Evita contar más de una vez por sesión */
-
     if (sessionStorage.getItem(CLAVE_SESION)) {
 
         const boton = document.getElementById("boton-firmar");
         const confirmacion = document.getElementById("mensaje-confirmacion");
 
-        if (boton) {
-            boton.disabled = true;
-        }
+        if (boton) boton.disabled = true;
 
         if (confirmacion) {
             confirmacion.textContent = mensajesConfirmacion[idioma].repetido;
@@ -1122,11 +1506,42 @@ function mostrarMensaje(idioma) {
 }
 
 
-/* =================================
-   ANIMACIONES DE TARJETAS
-================================= */
+/* =====================================
+   GALERÍA: ABRIR Y CERRAR FOTOGRAFÍAS
+===================================== */
 
-document.addEventListener("DOMContentLoaded", function () {
+function abrirFoto(url) {
+
+    const visor = document.getElementById("visor");
+    const imagen = document.getElementById("imagen-ampliada");
+
+    imagen.src = url;
+    visor.classList.add("activo");
+
+    document.body.style.overflow = "hidden";
+}
+
+function cerrarFoto(event) {
+
+    if (event && event.target.id === "imagen-ampliada") {
+        return;
+    }
+
+    const visor = document.getElementById("visor");
+
+    visor.classList.remove("activo");
+
+    document.body.style.overflow = "";
+
+    document.getElementById("imagen-ampliada").src = "";
+}
+
+
+/* =====================================
+   ANIMACIONES AL DESPLAZARSE
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function() {
 
     actualizarContador();
 
@@ -1147,7 +1562,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
             });
 
-        }, { threshold: 0.12 });
+        }, {
+            threshold: 0.12
+        });
 
         bloques.forEach(bloque => observer.observe(bloque));
 
@@ -1155,6 +1572,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
         bloques.forEach(bloque => bloque.classList.add("visible"));
 
+    }
+
+});
+
+
+/* Cerrar visor con tecla ESC */
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        cerrarFoto();
     }
 
 });
