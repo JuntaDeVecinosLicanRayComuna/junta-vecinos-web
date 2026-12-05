@@ -1,9 +1,11 @@
 
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Junta de Vecinos Lican Ray Comuna</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
@@ -32,8 +34,6 @@ body {
     position: relative;
     isolation: isolate;
 }
-
-/* FOTOGRAFÍA DEL LAGO COMO FONDO DE TODA LA PÁGINA */
 
 body::before {
     content: "";
@@ -89,6 +89,251 @@ nav a:hover {
 }
 
 /* =================================
+   VECINOS DEL MUNDO
+================================= */
+
+.vecinos-mundo {
+    width: 100%;
+    padding: 85px 25px;
+    background: rgba(9, 37, 49, 0.93);
+    color: white;
+    text-align: center;
+}
+
+.vecinos-contenido {
+    max-width: 1150px;
+    margin: auto;
+}
+
+.vecinos-mundo h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(25px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.25;
+    margin: 0 auto 20px;
+    max-width: 950px;
+    letter-spacing: 0.5px;
+}
+
+.vecinos-descripcion {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #dcebef;
+    max-width: 750px;
+    margin: 0 auto 40px;
+}
+
+/* =================================
+   SELECTOR DE IDIOMAS
+================================= */
+
+.idiomas-botones {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.idioma-boton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    min-height: 66px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.12);
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.idioma-boton:hover {
+    background: rgba(255,255,255,0.24);
+    border-color: #ffdc65;
+    transform: translateY(-4px);
+}
+
+.idioma-boton:focus-visible {
+    outline: 3px solid #ffdc65;
+    outline-offset: 3px;
+}
+
+.bandera {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+}
+
+/* =================================
+   MENSAJE EN EL IDIOMA SELECCIONADO
+================================= */
+
+.mensaje-idioma {
+    display: none;
+    max-width: 900px;
+    margin: 35px auto 0;
+    padding: 35px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 18px;
+    text-align: center;
+}
+
+.mensaje-idioma.visible {
+    display: block;
+    animation: aparecerMensaje .4s ease;
+}
+
+.mensaje-idioma p {
+    font-size: 17px;
+    line-height: 1.9;
+    color: white;
+    margin-bottom: 22px;
+}
+
+.mensaje-idioma .enlace-informacion {
+    color: #ffdc76;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* BOTÓN DE FIRMA */
+
+.boton-firmar {
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+    padding: 19px 35px;
+    border: none;
+    border-radius: 12px;
+    background: #f3c536;
+    color: #172b35;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 7px 20px rgba(0,0,0,0.25);
+    transition: .25s ease;
+}
+
+.boton-firmar:hover:not(:disabled) {
+    background: #ffdc65;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+}
+
+.boton-firmar:disabled {
+    background: #a8b5b9;
+    color: #26363b;
+    cursor: not-allowed;
+}
+
+.mensaje-confirmacion {
+    display: none;
+    margin-top: 18px;
+    color: #a8f2c5;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mensaje-confirmacion.visible {
+    display: block;
+}
+
+/* =================================
+   ANIMACIÓN DEL MENSAJE
+================================= */
+
+@keyframes aparecerMensaje {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   EMBLEMA Y CONTADOR SUPERPUESTO
+================================= */
+
+.emblema-firmas {
+    width: 100%;
+    padding: 35px 2.5% 75px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255,255,255,0.12);
+}
+
+.emblema-contenedor {
+    position: relative;
+    width: min(98vw, 1250px);
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 50%;
+    filter: drop-shadow(0 18px 35px rgba(0,0,0,0.28));
+}
+
+.emblema-imagen {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.emblema-contador {
+    position: absolute;
+    left: 5%;
+    top: 55%;
+    width: 90%;
+    min-height: 15%;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    text-align: center;
+    background: rgba(7, 34, 62, 0.98);
+    border-top: 2px solid rgba(230, 192, 112, 0.95);
+    border-bottom: 2px solid rgba(230, 192, 112, 0.95);
+    color: #ffffff;
+    text-shadow: 0 3px 8px rgba(0,0,0,0.7);
+}
+
+.emblema-contador-numero {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(22px, 5.2vw, 62px);
+    line-height: 1.12;
+    font-weight: 800;
+    color: #ffdc83;
+    letter-spacing: 1px;
+}
+
+.emblema-contador-meta {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(10px, 1.8vw, 19px);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.emblema-contador-porcentaje {
+    font-size: clamp(9px, 1.35vw, 15px);
+    font-weight: 600;
+}
+
+/* =================================
    ENCABEZADO
 ================================= */
 
@@ -126,7 +371,7 @@ nav a:hover {
 }
 
 /* =================================
-   CONTENEDOR PRINCIPAL
+   CONTENIDO PRINCIPAL
 ================================= */
 
 .contenedor {
@@ -195,323 +440,6 @@ nav a:hover {
 
 .bloque:last-child {
     grid-column: 1 / -1;
-}
-
-/* =================================
-   CAMPAÑA VECINOS DEL MUNDO
-================================= */
-
-.vecinos-mundo {
-    width: 100%;
-    padding: 85px 25px;
-    background: rgba(9, 37, 49, 0.91);
-    color: white;
-    text-align: center;
-}
-
-.vecinos-contenido {
-    max-width: 1150px;
-    margin: auto;
-}
-
-.vecinos-mundo h2 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: clamp(25px, 4vw, 42px);
-    font-weight: 800;
-    line-height: 1.25;
-    margin: 0 auto 20px;
-    max-width: 950px;
-    letter-spacing: 0.5px;
-}
-
-.vecinos-descripcion {
-    font-size: 16px;
-    line-height: 1.8;
-    color: #dcebef;
-    max-width: 750px;
-    margin: 0 auto 40px;
-}
-
-/* =================================
-   BOTONES DE IDIOMAS Y BANDERAS
-================================= */
-
-.idiomas-botones {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-    align-items: stretch;
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-.idioma-boton {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 11px;
-    min-height: 66px;
-    padding: 14px 16px;
-    border: 1px solid rgba(255,255,255,0.35);
-    border-radius: 12px;
-    background: rgba(255,255,255,0.12);
-    color: #ffffff;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 16px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: .25s ease;
-}
-
-.idioma-boton:hover {
-    background: rgba(255,255,255,0.24);
-    border-color: #ffdc65;
-    transform: translateY(-4px);
-}
-
-.idioma-boton:focus-visible {
-    outline: 3px solid #ffdc65;
-    outline-offset: 3px;
-}
-
-.bandera {
-    font-family: 'Poppins', sans-serif;
-    font-size: 28px;
-    line-height: 1;
-}
-
-/* =================================
-   MENSAJE DEL IDIOMA SELECCIONADO
-================================= */
-
-.mensaje-idioma {
-    display: none;
-    max-width: 900px;
-    margin: 35px auto 0;
-    padding: 35px;
-    background: rgba(255,255,255,0.10);
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 18px;
-    text-align: center;
-}
-
-.mensaje-idioma.visible {
-    display: block;
-    animation: aparecerMensaje .4s ease;
-}
-
-.mensaje-idioma p {
-    font-size: 17px;
-    line-height: 1.9;
-    color: white;
-    margin-bottom: 22px;
-}
-
-.mensaje-idioma .enlace-informacion {
-    color: #ffdc76;
-    font-weight: 700;
-    text-decoration: underline;
-}
-
-/* =================================
-   BOTÓN DE FIRMA
-================================= */
-
-.boton-firmar {
-    display: inline-block;
-    width: auto;
-    max-width: 100%;
-    padding: 19px 35px;
-    border: none;
-    border-radius: 12px;
-    background: #f3c536;
-    color: #172b35;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 16px;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 7px 20px rgba(0,0,0,0.25);
-    transition: .25s ease;
-}
-
-.boton-firmar:hover:not(:disabled) {
-    background: #ffdc65;
-    transform: translateY(-4px);
-    box-shadow: 0 12px 25px rgba(0,0,0,0.3);
-}
-
-.boton-firmar:disabled {
-    background: #a8b5b9;
-    color: #26363b;
-    cursor: not-allowed;
-}
-
-.mensaje-confirmacion {
-    display: none;
-    margin-top: 18px;
-    color: #a8f2c5;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.mensaje-confirmacion.visible {
-    display: block;
-}
-
-/* =================================
-   CONTADOR DE FIRMAS CON FONDO DEL LAGO
-================================= */
-
-.contador-firmas {
-    max-width: 850px;
-    margin: 55px auto 0;
-    padding: 35px 30px;
-    background:
-        linear-gradient(rgba(8, 27, 35, 0.72), rgba(8, 27, 35, 0.78)),
-        url("https://upload.wikimedia.org/wikipedia/commons/b/bb/Lago_Calafqu%C3%A9n_desde_la_Playa_Chica_de_Lican_Ray.jpg")
-        center 52% / cover no-repeat;
-    border: 1px solid rgba(255,255,255,0.35);
-    border-radius: 20px;
-    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
-}
-
-.contador-titulo {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 18px;
-    font-weight: 700;
-    color: #dcebef;
-    margin-bottom: 15px;
-}
-
-.contador-numero {
-    font-family: 'Montserrat', sans-serif;
-    font-size: clamp(35px, 7vw, 65px);
-    font-weight: 800;
-    color: #ffdc65;
-    line-height: 1.2;
-    margin-bottom: 22px;
-    text-shadow: 0 3px 15px rgba(0,0,0,0.2);
-}
-
-.contador-numero span {
-    font-size: clamp(22px, 4vw, 35px);
-    color: white;
-}
-
-.barra-fondo {
-    width: 100%;
-    height: 19px;
-    background: rgba(255,255,255,0.2);
-    border-radius: 30px;
-    overflow: hidden;
-    margin-bottom: 15px;
-}
-
-.barra-progreso {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(90deg, #f4b942, #ffdf70);
-    border-radius: 30px;
-    transition: width .7s ease;
-}
-
-.porcentaje-meta {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 21px;
-    font-weight: 800;
-    color: #ffffff;
-}
-
-.meta-descripcion {
-    margin-top: 9px;
-    font-size: 13px;
-    color: #c5d8df;
-}
-
-/* =================================
-   ANIMACIÓN DEL MENSAJE
-================================= */
-
-@keyframes aparecerMensaje {
-    from {
-        opacity: 0;
-        transform: translateY(15px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* =================================
-   EMBLEMA GRANDE CON CONTADOR
-================================= */
-
-.emblema-firmas {
-    width: 100%;
-    padding: 35px 2.5% 75px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: rgba(255,255,255,0.12);
-}
-
-.emblema-contenedor {
-    position: relative;
-    width: min(98vw, 1250px);
-    aspect-ratio: 1 / 1;
-    overflow: hidden;
-    border-radius: 50%;
-    filter: drop-shadow(0 18px 35px rgba(0,0,0,0.28));
-}
-
-.emblema-imagen {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.emblema-contador {
-    position: absolute;
-    left: 5%;
-    top: 55%;
-    width: 90%;
-    min-height: 15%;
-    padding: 12px 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 4px;
-    text-align: center;
-    background: rgba(7, 34, 62, 0.98);
-    border-top: 2px solid rgba(230, 192, 112, 0.95);
-    border-bottom: 2px solid rgba(230, 192, 112, 0.95);
-    color: #ffffff;
-    text-shadow: 0 3px 8px rgba(0,0,0,0.7);
-}
-
-.emblema-contador-numero {
-    font-family: 'Montserrat', sans-serif;
-    font-size: clamp(22px, 5.2vw, 62px);
-    line-height: 1.12;
-    font-weight: 800;
-    color: #ffdc83;
-    letter-spacing: 1px;
-}
-
-.emblema-contador-meta {
-    font-family: 'Montserrat', sans-serif;
-    font-size: clamp(10px, 1.8vw, 19px);
-    font-weight: 700;
-    letter-spacing: 1.5px;
-}
-
-.emblema-contador-porcentaje {
-    font-size: clamp(9px, 1.35vw, 15px);
-    font-weight: 600;
 }
 
 /* =================================
@@ -692,19 +620,6 @@ footer {
         font-size: 14px;
     }
 
-    .contador-firmas {
-        padding: 28px 18px;
-        margin-top: 40px;
-    }
-
-    .contador-titulo {
-        font-size: 15px;
-    }
-
-    .porcentaje-meta {
-        font-size: 18px;
-    }
-
     .emblema-firmas {
         padding: 18px 1% 45px;
     }
@@ -763,6 +678,7 @@ footer {
         animation: none;
     }
 }
+
 </style>
 </head>
 
@@ -783,24 +699,7 @@ footer {
 </nav>
 
 <!-- =================================
-     ENCABEZADO
-================================= -->
-
-<header class="encabezado">
-
-    <h1>Junta de Vecinos Lican Ray Comuna</h1>
-
-    <p>
-        Una comunidad activa, comprometida con el desarrollo,
-        el bienestar y el cuidado de nuestro entorno.
-    </p>
-
-    <div class="detalle"></div>
-
-</header>
-
-<!-- =================================
-     CAMPAÑA VECINOS DEL MUNDO
+     VECINOS DEL MUNDO
 ================================= -->
 
 <section class="vecinos-mundo" id="vecinos-del-mundo">
@@ -813,8 +712,6 @@ footer {
             El cuidado del Lago Calafquén es responsabilidad de todos.
             Invitamos a personas de todo el mundo a sumarse a esta iniciativa.
         </p>
-
-        <!-- SELECTOR DE IDIOMAS -->
 
         <div class="idiomas-botones">
 
@@ -848,44 +745,42 @@ footer {
 
         </div>
 
-        <!-- MENSAJE DINÁMICO -->
-
         <div id="mensaje-idioma"
              class="mensaje-idioma"
              aria-live="polite">
         </div>
 
-        <!-- CONTADOR PRINCIPAL -->
+    </div>
 
-        <div class="contador-firmas">
+</section>
 
-            <div class="contador-titulo">
+<!-- =================================
+     EMBLEMA DE LA JUNTA CON CONTADOR
+     El contador aparece encima de la imagen.
+================================= -->
+
+<section class="emblema-firmas"
+         aria-label="Emblema de la Junta de Vecinos con contador de firmas">
+
+    <div class="emblema-contenedor">
+
+        <img class="emblema-imagen"
+             src="IMG_9162.jpg"
+             alt="Emblema de la Junta de Vecinos Lican Ray Comuna">
+
+        <div class="emblema-contador">
+
+            <div class="emblema-contador-numero">
+                <span id="numero-firmas-emblema">0</span> / 100.000
+            </div>
+
+            <div class="emblema-contador-meta">
                 FIRMAS RECOLECTADAS
             </div>
 
-            <div class="contador-numero">
-                <span id="numero-firmas">0</span>
-                <span>/ 100.000</span>
-            </div>
-
-            <div class="barra-fondo">
-                <div class="barra-progreso" id="barra-progreso"></div>
-            </div>
-
-            <div class="porcentaje-meta" id="porcentaje-meta">
+            <div class="emblema-contador-porcentaje"
+                 id="porcentaje-emblema">
                 0% DE LA META COMPLETADA
-            </div>
-
-            <div class="meta-descripcion">
-                Nuestra meta es reunir 100.000 firmas para proteger el Lago Calafquén.
-                <br>
-                Fotografía:
-                <a href="https://commons.wikimedia.org/wiki/File:Lago_Calafqu%C3%A9n_desde_la_Playa_Chica_de_Lican_Ray.jpg"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   style="color:#ffdc76;">
-                    Dario Alpern / Wikimedia Commons — CC BY-SA 4.0
-                </a>.
             </div>
 
         </div>
@@ -895,7 +790,24 @@ footer {
 </section>
 
 <!-- =================================
-     INTRODUCCIÓN Y QUIÉNES SOMOS
+     ENCABEZADO
+================================= -->
+
+<header class="encabezado">
+
+    <h1>Junta de Vecinos Lican Ray Comuna</h1>
+
+    <p>
+        Una comunidad activa, comprometida con el desarrollo,
+        el bienestar y el cuidado de nuestro entorno.
+    </p>
+
+    <div class="detalle"></div>
+
+</header>
+
+<!-- =================================
+     CONTENIDO PRINCIPAL
 ================================= -->
 
 <main class="contenedor">
@@ -933,42 +845,6 @@ footer {
     </section>
 
 </main>
-
-<!-- =================================
-     EMBLEMA GRANDE CON CONTADOR
-     El contador cubre visualmente el lema
-     "Juntos por Lican Ray Sostenible".
-================================= -->
-
-<section class="emblema-firmas"
-         aria-label="Emblema de la Junta de Vecinos con contador de firmas">
-
-    <div class="emblema-contenedor">
-
-        <img class="emblema-imagen"
-             src="IMG_9162.webp"
-             alt="Emblema de la Junta de Vecinos Lican Ray Comuna">
-
-        <div class="emblema-contador">
-
-            <div class="emblema-contador-numero">
-                <span id="numero-firmas-emblema">0</span> / 100.000
-            </div>
-
-            <div class="emblema-contador-meta">
-                FIRMAS RECOLECTADAS
-            </div>
-
-            <div class="emblema-contador-porcentaje"
-                 id="porcentaje-emblema">
-                0% DE LA META COMPLETADA
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
 
 <!-- =================================
      FOOTER
@@ -1021,6 +897,8 @@ const META_FIRMAS = 100000;
 const CLAVE_CONTADOR = "firmasLagoCalafquen";
 const CLAVE_SESION = "firmaLagoCalafquenSesion";
 
+let idiomaActual = "espanol";
+
 
 /* =================================
    ACTUALIZAR CONTADOR Y PORCENTAJE
@@ -1037,25 +915,21 @@ function actualizarContador() {
         100
     );
 
-    document.getElementById("numero-firmas").textContent =
-        firmas.toLocaleString("es-CL");
-
-    document.getElementById("barra-progreso").style.width =
-        porcentaje + "%";
-
     const porcentajeTexto = porcentaje.toLocaleString("es-CL", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
     }) + "% DE LA META COMPLETADA";
 
-    document.getElementById("porcentaje-meta").textContent =
-        porcentajeTexto;
+    const numeroEmblema = document.getElementById("numero-firmas-emblema");
+    const porcentajeEmblema = document.getElementById("porcentaje-emblema");
 
-    document.getElementById("numero-firmas-emblema").textContent =
-        firmas.toLocaleString("es-CL");
+    if (numeroEmblema) {
+        numeroEmblema.textContent = firmas.toLocaleString("es-CL");
+    }
 
-    document.getElementById("porcentaje-emblema").textContent =
-        porcentajeTexto;
+    if (porcentajeEmblema) {
+        porcentajeEmblema.textContent = porcentajeTexto;
+    }
 }
 
 
@@ -1089,27 +963,19 @@ const mensajesConfirmacion = {
 
 
 /* =================================
-   IDIOMA ACTUAL
-================================= */
-
-let idiomaActual = "espanol";
-
-
-/* =================================
-   REGISTRAR PARTICIPACIÓN
+   REGISTRAR FIRMA
 ================================= */
 
 function registrarFirma() {
 
+    const yaFirmo = sessionStorage.getItem(CLAVE_SESION);
     const mensaje = document.getElementById("mensaje-confirmacion");
     const boton = document.getElementById("boton-firmar");
 
-    if (sessionStorage.getItem(CLAVE_SESION)) {
+    if (yaFirmo) {
 
         if (mensaje) {
-            mensaje.textContent =
-                mensajesConfirmacion[idiomaActual].repetido;
-
+            mensaje.textContent = mensajesConfirmacion[idiomaActual].repetido;
             mensaje.classList.add("visible");
         }
 
@@ -1134,29 +1000,19 @@ function registrarFirma() {
     }
 
     if (mensaje) {
-        mensaje.textContent =
-            mensajesConfirmacion[idiomaActual].exito;
-
+        mensaje.textContent = mensajesConfirmacion[idiomaActual].exito;
         mensaje.classList.add("visible");
     }
 }
 
 
 /* =================================
-   MOSTRAR MENSAJES EN CUATRO IDIOMAS
+   MENSAJES EN CUATRO IDIOMAS
 ================================= */
 
 function mostrarMensaje(idioma) {
 
     idiomaActual = idioma;
-
-    /*
-       IMPORTANTE:
-       Reemplazar esta dirección cuando esté creado
-       el subdominio definitivo con la información.
-    */
-
-    const enlaceInformacion = "https://informacion.licanray.cl";
 
     const mensajes = {
 
@@ -1165,14 +1021,6 @@ function mostrarMensaje(idioma) {
                 Citizens of the world, we invite you to digitally sign our
                 campaign to protect Lake Calafquén. To sign, simply press
                 the button below that says "PRESS HERE TO SIGN".
-                For more information, please visit the following link:
-                <br><br>
-                <a class="enlace-informacion"
-                   href="${enlaceInformacion}"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    More information
-                </a>
             </p>
 
             <button id="boton-firmar"
@@ -1191,14 +1039,6 @@ function mostrarMensaje(idioma) {
                 una campaña para proteger nuestro Lago Calafquén. Para firmar,
                 solo tiene que presionar el botón de abajo que dice
                 "PRESIONE AQUÍ PARA FIRMAR".
-                Para más información, diríjase al siguiente link:
-                <br><br>
-                <a class="enlace-informacion"
-                   href="${enlaceInformacion}"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Más información
-                </a>
             </p>
 
             <button id="boton-firmar"
@@ -1217,14 +1057,6 @@ function mostrarMensaje(idioma) {
                 nossa campanha para proteger o Lago Calafquén. Para assinar,
                 basta pressionar o botão abaixo com a mensagem
                 "CLIQUE AQUI PARA ASSINAR".
-                Para obter mais informações, acesse o link a seguir:
-                <br><br>
-                <a class="enlace-informacion"
-                   href="${enlaceInformacion}"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Mais informações
-                </a>
             </p>
 
             <button id="boton-firmar"
@@ -1243,14 +1075,6 @@ function mostrarMensaje(idioma) {
                 Kampagne zum Schutz des Lago Calafquén digital zu unterzeichnen.
                 Um zu unterschreiben, klickt einfach auf die Schaltfläche
                 "HIER UNTERSCHREIBEN".
-                Weitere Informationen findet ihr unter folgendem Link:
-                <br><br>
-                <a class="enlace-informacion"
-                   href="${enlaceInformacion}"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Weitere Informationen
-                </a>
             </p>
 
             <button id="boton-firmar"
@@ -1279,26 +1103,19 @@ function mostrarMensaje(idioma) {
 
     caja.classList.add("visible");
 
-    /*
-       Si ya participó en esta sesión,
-       se desactiva el botón al cambiar de idioma.
-    */
+    /* Evita contar más de una vez por sesión */
 
     if (sessionStorage.getItem(CLAVE_SESION)) {
 
         const boton = document.getElementById("boton-firmar");
-
-        const confirmacion =
-            document.getElementById("mensaje-confirmacion");
+        const confirmacion = document.getElementById("mensaje-confirmacion");
 
         if (boton) {
             boton.disabled = true;
         }
 
         if (confirmacion) {
-            confirmacion.textContent =
-                mensajesConfirmacion[idioma].repetido;
-
+            confirmacion.textContent = mensajesConfirmacion[idioma].repetido;
             confirmacion.classList.add("visible");
         }
     }
@@ -1306,7 +1123,7 @@ function mostrarMensaje(idioma) {
 
 
 /* =================================
-   ANIMACIONES Y CARGA INICIAL
+   ANIMACIONES DE TARJETAS
 ================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -1336,9 +1153,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     } else {
 
-        bloques.forEach(bloque => {
-            bloque.classList.add("visible");
-        });
+        bloques.forEach(bloque => bloque.classList.add("visible"));
 
     }
 
