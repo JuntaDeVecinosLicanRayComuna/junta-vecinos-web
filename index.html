@@ -56,12 +56,44 @@ body {
     display: block;
     object-fit: cover;
     object-position: center;
+
     opacity: 0;
-    transition: opacity 2s ease-in-out;
+    transform: scale(1.12);
+
+    transition:
+        opacity 5s cubic-bezier(.22,.61,.36,1),
+        transform 5s ease-in-out;
+
+    will-change: opacity, transform;
 }
 
 .fondo-foto.activa {
     opacity: 1;
+}
+
+/* Movimiento cinematográfico */
+
+.fondo-foto.movimiento {
+    animation: movimientoPaisaje 18s cubic-bezier(.37,.05,.25,1) forwards;
+}
+
+@keyframes movimientoPaisaje {
+
+    0% {
+        transform: scale(1.12) translate3d(0, 0, 0);
+    }
+
+    35% {
+        transform: scale(1.085) translate3d(-0.35%, -0.2%, 0);
+    }
+
+    70% {
+        transform: scale(1.055) translate3d(-0.65%, -0.35%, 0);
+    }
+
+    100% {
+        transform: scale(1.035) translate3d(-0.2%, 0.15%, 0);
+    }
 }
 
 /* =====================================
@@ -729,7 +761,7 @@ footer {
 }
 
 /* =====================================
-   ANIMACIONES
+   ANIMACIONES GENERALES
 ===================================== */
 
 @keyframes aparecer {
@@ -935,6 +967,14 @@ footer {
 ===================================== */
 
 @media(prefers-reduced-motion: reduce) {
+
+    .fondo-foto,
+    .fondo-foto.movimiento {
+        animation: none !important;
+        transition: opacity 1s ease !important;
+        transform: none !important;
+    }
+
     *,
     *::before,
     *::after {
@@ -1350,29 +1390,144 @@ let idiomaActual = "espanol";
 
 
 /* =====================================
-   FONDO ANIMADO
-   Cambia de fotografía cada 6 segundos.
+   FONDO ANIMADO SUAVE
+   Fundido cruzado + movimiento de cámara
 ===================================== */
 
 function iniciarFondoAnimado() {
 
-    const fotografias = document.querySelectorAll(
-        ".fondo-lago .fondo-foto"
+    const fotografias = Array.from(
+        document.querySelectorAll(".fondo-lago .fondo-foto")
     );
 
     if (fotografias.length < 2) return;
 
+    const movimientoReducido = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
     let indiceActual = 0;
+    let temporizador;
 
-    setInterval(function() {
+    // Preparar las fotografías.
 
-        fotografias[indiceActual].classList.remove("activa");
+    fotografias.forEach((foto) => {
+        foto.loading = "eager";
+        foto.decoding = "async";
+    });
 
-        indiceActual = (indiceActual + 1) % fotografias.length;
+    // Esperar a que una fotografía esté cargada.
 
-        fotografias[indiceActual].classList.add("activa");
+    function prepararImagen(foto) {
 
-    }, 6000);
+        return new Promise((resolve) => {
+
+            if (foto.complete && foto.naturalWidth > 0) {
+                resolve(true);
+                return;
+            }
+
+            let resuelto = false;
+
+            function terminar(resultado) {
+
+                if (resuelto) return;
+
+                resuelto = true;
+
+                foto.removeEventListener("load", alCargar);
+                foto.removeEventListener("error", alError);
+
+                resolve(resultado);
+            }
+
+            function alCargar() {
+                terminar(true);
+            }
+
+            function alError() {
+                terminar(false);
+            }
+
+            foto.addEventListener("load", alCargar);
+            foto.addEventListener("error", alError);
+
+            // Evitar que una imagen defectuosa detenga la animación.
+
+            setTimeout(() => {
+                terminar(false);
+            }, 12000);
+
+        });
+
+    }
+
+    // Preparar la primera fotografía.
+
+    fotografias[0].classList.add("activa");
+
+    if (!movimientoReducido) {
+        fotografias[0].classList.add("movimiento");
+    }
+
+    // Precargar todas las fotografías.
+
+    fotografias.forEach((foto) => {
+
+        const precarga = new Image();
+
+        precarga.src = foto.src;
+
+    });
+
+    // Cambiar de fotografía.
+
+    async function cambiarImagen() {
+
+        const siguienteIndice =
+            (indiceActual + 1) % fotografias.length;
+
+        const imagenActual = fotografias[indiceActual];
+        const imagenSiguiente = fotografias[siguienteIndice];
+
+        const cargada = await prepararImagen(imagenSiguiente);
+
+        // Si no se pudo cargar, intentar con la siguiente.
+
+        if (!cargada) {
+
+            indiceActual = siguienteIndice;
+
+            return;
+        }
+
+        // Iniciar el fundido cruzado.
+
+        imagenActual.classList.remove("activa");
+
+        imagenSiguiente.classList.add("activa");
+
+        if (!movimientoReducido) {
+
+            imagenSiguiente.classList.remove("movimiento");
+
+            void imagenSiguiente.offsetWidth;
+
+            imagenSiguiente.classList.add("movimiento");
+
+        }
+
+        indiceActual = siguienteIndice;
+
+    }
+
+    // Cambiar cada 18 segundos.
+
+    temporizador = setInterval(() => {
+
+        cambiarImagen();
+
+    }, 18000);
 
 }
 
