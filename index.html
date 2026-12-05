@@ -33,9 +33,10 @@ body {
     position: relative;
     isolation: isolate;
     background: transparent;
+    overflow-x: hidden;
 }
 
-/* Fondo sin filtro blanco */
+/* Fondo del Lago Calafquén sin filtro blanco */
 
 body::before {
     content: "";
@@ -116,6 +117,7 @@ nav a:hover {
     top: -180px;
     left: -100px;
     background: rgba(0,190,220,.2);
+    animation: flotar 9s ease-in-out infinite alternate;
 }
 
 .vecinos-mundo::after {
@@ -124,6 +126,7 @@ nav a:hover {
     bottom: -250px;
     right: -100px;
     background: rgba(255,198,54,.12);
+    animation: flotar 11s ease-in-out infinite alternate-reverse;
 }
 
 .vecinos-contenido {
@@ -151,7 +154,7 @@ nav a:hover {
 }
 
 /* =====================================
-   BOTONES DE IDIOMAS
+   BOTONES DE IDIOMAS Y BANDERAS
 ===================================== */
 
 .idiomas-botones {
@@ -168,7 +171,7 @@ nav a:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: 12px;
     color: white;
     background: rgba(255,255,255,.12);
     border: 1px solid rgba(255,255,255,.35);
@@ -177,7 +180,10 @@ nav a:hover {
     font-weight: 800;
     font-size: 15px;
     cursor: pointer;
-    transition: .3s ease;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1),
+                background .3s ease,
+                color .3s ease,
+                box-shadow .3s ease;
 }
 
 .idioma-boton:hover {
@@ -187,8 +193,25 @@ nav a:hover {
     box-shadow: 0 10px 28px rgba(0,0,0,.25);
 }
 
+.idioma-boton:focus-visible {
+    outline: 3px solid #ffe58a;
+    outline-offset: 4px;
+}
+
 .bandera {
-    font-size: 27px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    font-size: 29px;
+    line-height: 1;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.25));
+    transition: transform .3s ease;
+}
+
+.idioma-boton:hover .bandera {
+    transform: scale(1.2) rotate(-5deg);
 }
 
 /* =====================================
@@ -230,7 +253,7 @@ nav a:hover {
     font-weight: 900;
     cursor: pointer;
     box-shadow: 0 0 0 rgba(255,203,54,0);
-    transition: .3s ease;
+    transition: transform .3s ease, box-shadow .3s ease;
     animation: pulsoBoton 2.5s infinite;
 }
 
@@ -254,6 +277,7 @@ nav a:hover {
 
 .mensaje-confirmacion.visible {
     display: block;
+    animation: aparecer .4s ease;
 }
 
 /* =====================================
@@ -288,7 +312,7 @@ nav a:hover {
     object-fit: cover;
 }
 
-/* Banda del contador */
+/* Banda llamativa del contador */
 
 .emblema-contador {
     position: absolute;
@@ -303,22 +327,19 @@ nav a:hover {
     align-items: center;
     text-align: center;
     gap: 7px;
-
     color: white;
     background:
         linear-gradient(110deg,
-        rgba(0,35,82,.97),
-        rgba(0,119,172,.97),
-        rgba(0,43,93,.97));
-
+        rgba(0,35,82,.98),
+        rgba(0,119,172,.98),
+        rgba(0,43,93,.98));
     border-top: 4px solid #ffdb66;
     border-bottom: 4px solid #ffdb66;
-
     box-shadow:
         0 0 25px rgba(0,0,0,.4),
         0 0 25px rgba(255,209,77,.2);
-
     backdrop-filter: blur(5px);
+    overflow: hidden;
 }
 
 .emblema-contador::before {
@@ -329,7 +350,7 @@ nav a:hover {
     background: linear-gradient(
         110deg,
         transparent 20%,
-        rgba(255,255,255,.2) 48%,
+        rgba(255,255,255,.25) 48%,
         transparent 72%
     );
     background-size: 220% 100%;
@@ -386,7 +407,7 @@ nav a:hover {
     border-radius: 20px;
     background: linear-gradient(90deg,#ffb52d,#fff09b);
     box-shadow: 0 0 15px #ffda62;
-    transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+    transition: width 1.4s cubic-bezier(.2,.8,.2,1);
 }
 
 /* =====================================
@@ -699,6 +720,7 @@ footer {
         opacity: 0;
         transform: translateY(20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -709,6 +731,7 @@ footer {
     0%,100% {
         box-shadow: 0 0 0 0 rgba(255,202,54,.3);
     }
+
     50% {
         box-shadow: 0 0 0 10px rgba(255,202,54,0);
     }
@@ -718,6 +741,7 @@ footer {
     from {
         background-position: 120% 0;
     }
+
     to {
         background-position: -120% 0;
     }
@@ -728,9 +752,20 @@ footer {
         opacity: 0;
         transform: scale(.92);
     }
+
     to {
         opacity: 1;
         transform: scale(1);
+    }
+}
+
+@keyframes flotar {
+    from {
+        transform: translate3d(0,0,0);
+    }
+
+    to {
+        transform: translate3d(25px,20px,0);
     }
 }
 
@@ -787,6 +822,11 @@ footer {
         min-height: 58px;
         font-size: 12px;
         padding: 10px 6px;
+        gap: 8px;
+    }
+
+    .bandera {
+        font-size: 25px;
     }
 
     .mensaje-idioma {
@@ -891,7 +931,9 @@ footer {
     }
 }
 
-/* Menos movimiento si el usuario lo solicita */
+/* =====================================
+   ACCESIBILIDAD
+===================================== */
 
 @media(prefers-reduced-motion: reduce) {
     *,
@@ -941,29 +983,52 @@ footer {
 
         <div class="idiomas-botones">
 
-            <button class="idioma-boton" onclick="mostrarMensaje('ingles')">
-                <span class="bandera">🇺🇸</span>
-                ENGLISH
+            <button type="button"
+                    class="idioma-boton"
+                    onclick="mostrarMensaje('ingles')"
+                    aria-label="Ver mensaje en inglés">
+
+                <span class="bandera" aria-hidden="true">🇺🇸</span>
+                <span>ENGLISH</span>
+
             </button>
 
-            <button class="idioma-boton" onclick="mostrarMensaje('espanol')">
-                <span class="bandera">🇪🇸</span>
-                ESPAÑOL
+            <button type="button"
+                    class="idioma-boton"
+                    onclick="mostrarMensaje('espanol')"
+                    aria-label="Ver mensaje en español">
+
+                <span class="bandera" aria-hidden="true">🇪🇸</span>
+                <span>ESPAÑOL</span>
+
             </button>
 
-            <button class="idioma-boton" onclick="mostrarMensaje('portugues')">
-                <span class="bandera">🇧🇷</span>
-                PORTUGUÊS
+            <button type="button"
+                    class="idioma-boton"
+                    onclick="mostrarMensaje('portugues')"
+                    aria-label="Ver mensagem em português">
+
+                <span class="bandera" aria-hidden="true">🇧🇷</span>
+                <span>PORTUGUÊS</span>
+
             </button>
 
-            <button class="idioma-boton" onclick="mostrarMensaje('deutsch')">
-                <span class="bandera">🇩🇪</span>
-                DEUTSCH
+            <button type="button"
+                    class="idioma-boton"
+                    onclick="mostrarMensaje('deutsch')"
+                    aria-label="Nachricht auf Deutsch anzeigen">
+
+                <span class="bandera" aria-hidden="true">🇩🇪</span>
+                <span>DEUTSCH</span>
+
             </button>
 
         </div>
 
-        <div id="mensaje-idioma" class="mensaje-idioma" aria-live="polite"></div>
+        <div id="mensaje-idioma"
+             class="mensaje-idioma"
+             aria-live="polite">
+        </div>
 
     </div>
 
@@ -1100,7 +1165,7 @@ footer {
              onclick="abrirFoto(this.querySelector('img').src)"
              tabindex="0"
              role="button"
-             aria-label="Ampliar fotografía de Coñaripe">
+             aria-label="Ampliar fotografía de la ribera">
 
             <img
                 src="https://commons.wikimedia.org/wiki/Special:FilePath/Lago%20Calafquen%20en%20Licanray%20%284%29.jpg?width=1100"
@@ -1142,7 +1207,9 @@ footer {
 </section>
 
 
-<!-- VISOR DE FOTOGRAFÍAS -->
+<!-- =====================================
+     VISOR DE FOTOGRAFÍAS
+===================================== -->
 
 <div class="visor" id="visor" onclick="cerrarFoto(event)">
 
@@ -1153,7 +1220,9 @@ footer {
         &times;
     </button>
 
-    <img id="imagen-ampliada" src="" alt="Fotografía ampliada del Lago Calafquén">
+    <img id="imagen-ampliada"
+         src=""
+         alt="Fotografía ampliada del Lago Calafquén">
 
 </div>
 
@@ -1293,8 +1362,6 @@ function actualizarContador() {
     function animarNumero(tiempo) {
 
         const progreso = Math.min((tiempo - inicio) / duracion, 1);
-
-        /* Suavizado cúbico */
 
         const suavizado = 1 - Math.pow(1 - progreso, 3);
 
@@ -1584,6 +1651,22 @@ document.addEventListener("keydown", function(event) {
     if (event.key === "Escape") {
         cerrarFoto();
     }
+
+});
+
+
+/* Permitir abrir fotografías con Enter o barra espaciadora */
+
+document.querySelectorAll(".foto-card").forEach(card => {
+
+    card.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            abrirFoto(this.querySelector("img").src);
+        }
+
+    });
 
 });
 
