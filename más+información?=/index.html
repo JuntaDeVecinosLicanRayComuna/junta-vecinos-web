@@ -1,1 +1,492 @@
 
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NOTICIAS | Junta de Vecinos Lican Ray</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =================================
+   CONFIGURACIÓN GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: #080808;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: white;
+    color: black;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* NAV */
+nav {
+    background: #111;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #7a1f1f;
+}
+/* NAV FIJO */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #111;
+    padding: 15px;
+    text-align: center;
+    z-index: 1000; /* para que quede arriba de todo */
+}
+
+nav a:hover {
+    color: #c7b27a;
+}
+
+/* =================================
+   CONTENIDO DE LA NOTICIA
+================================= */
+
+.noticia-pagina {
+    max-width: 1000px;
+    margin: 0 auto;
+
+    padding: 130px 30px 85px;
+}
+
+.noticia-volver {
+    display: inline-block;
+
+    color: #8b3030;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 25px;
+
+    transition: .2s ease;
+}
+
+.noticia-volver:hover {
+    transform: translateX(-4px);
+    text-decoration: underline;
+}
+
+.noticia-articulo {
+    background: white;
+
+    padding: 50px;
+
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 30px rgba(0,0,0,.055);
+}
+
+/* CATEGORÍA */
+
+.noticia-etiqueta {
+    display: inline-block;
+
+    color: #8b3030;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+
+    margin-bottom: 12px;
+}
+
+/* TÍTULO */
+
+.noticia-articulo h1 {
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: 36px;
+    line-height: 1.35;
+
+    color: #252525;
+
+    margin-bottom: 15px;
+}
+
+/* FECHA */
+
+.noticia-fecha {
+    color: #999;
+
+    font-size: 13px;
+
+    margin-bottom: 28px;
+}
+
+/* IMAGEN */
+
+.noticia-portada {
+    display: block;
+
+    width: 100%;
+    height: 400px;
+
+    object-fit: cover;
+
+    border-radius: 9px;
+
+    margin-bottom: 28px;
+}
+
+/* TEXTO */
+
+.noticia-articulo p {
+    color: #555;
+
+    font-size: 16px;
+    line-height: 1.9;
+
+    margin-bottom: 23px;
+
+    text-align: justify;
+}
+
+.noticia-articulo p:last-child {
+    margin-bottom: 0;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+    display: block;
+
+    position: relative;
+
+    width: calc(100% + 6px);
+
+    margin-left: -3px;
+    margin-bottom: -3px;
+
+    background: #080808;
+    color: white;
+
+    padding: 50px 7% 25px;
+
+    font-size: 14px;
+
+    box-sizing: border-box;
+}
+
+/* FILAS */
+
+.footer-linea {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 25px;
+
+    margin-bottom: 20px;
+
+    line-height: 1.7;
+}
+
+/* ENLACES */
+
+.footer-linea a {
+    color: #00aaff;
+    text-decoration: none;
+
+    transition: .2s ease;
+}
+
+.footer-linea a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* SEPARADOR */
+
+.linea-footer {
+    width: 100%;
+    height: 1px;
+
+    background: white;
+
+    margin: 30px 0;
+
+    opacity: .2;
+}
+
+/* COPYRIGHT */
+
+.footer-abajo {
+    text-align: center;
+
+    margin-top: 30px;
+
+    font-size: 12px;
+    line-height: 1.8;
+
+    color: #888;
+}
+
+/* =================================
+   TABLETS
+================================= */
+
+@media (max-width: 850px) {
+
+    nav {
+        gap: 2px;
+        padding: 10px 5px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 7px 8px;
+    }
+
+    .noticia-articulo {
+        padding: 35px;
+    }
+
+    .noticia-articulo h1 {
+        font-size: 30px;
+    }
+
+    footer {
+        padding: 40px 5% 25px;
+    }
+
+}
+
+/* =================================
+   CELULARES
+================================= */
+
+@media (max-width: 600px) {
+
+    nav {
+        min-height: auto;
+        padding: 8px 4px;
+
+        gap: 2px;
+    }
+
+    nav a {
+        font-size: 10px;
+        padding: 6px;
+        margin: 1px;
+    }
+
+    .noticia-pagina {
+        padding: 145px 13px 50px;
+    }
+
+    .noticia-articulo {
+        padding: 23px;
+    }
+
+    .noticia-articulo h1 {
+        font-size: 25px;
+    }
+
+    .noticia-articulo p {
+        font-size: 14px;
+        text-align: left;
+    }
+
+    .noticia-portada {
+        height: 230px;
+    }
+
+    footer {
+        padding: 35px 22px 20px;
+    }
+
+    .footer-linea {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 7px;
+
+        margin-bottom: 22px;
+    }
+
+    .footer-abajo {
+        font-size: 11px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =================================
+     BARRA DE NAVEGACIÓN
+================================= -->
+
+<nav>
+
+    <a href="/">Inicio</a>
+
+    <a href="/Nosotros/">Nosotros</a>
+
+    <a href="/historia/">Historia</a>
+
+    <a href="/noticias/">Noticias</a>
+
+    <a href="/Donaciones/">Donaciones</a>
+
+    <a href="/Productos/">Productos</a>
+
+    <a href="/Soporte tecnico/">Soporte técnico</a>
+
+</nav>
+
+
+<!-- =================================
+     NOTICIA COMPLETA
+================================= -->
+
+<main class="noticia-pagina">
+
+    <a href="/noticias/" class="noticia-volver">
+        ← Volver a noticias
+    </a>
+
+    <article class="noticia-articulo">
+
+        <span class="noticia-etiqueta">
+            Comunidad
+        </span>
+
+        <h1>
+            Junta de Vecinos presenta proyecto para mejorar el cuidado del agua
+        </h1>
+
+        <div class="noticia-fecha">
+            28 de noviembre de 2026
+        </div>
+
+        <img
+            class="noticia-portada"
+            src="https://images.unsplash.com/photo-1437482078695-73f5ca6c96e2?auto=format&fit=crop&w=1200&q=85"
+            alt="Agua y naturaleza"
+        >
+
+        <p>
+            La Junta de Vecinos Lican Ray Comuna trabaja en un proyecto para adquirir
+            un medidor de PH y oxigenación del agua. Esta herramienta en un futuro permitirá
+            obtener información útil con el fin de obtener datos, preparar medidas de prevención y medidas para cuidar nuestro lago calafquén
+        </p>
+
+        <p>
+          Según el estudio Análisis y Reformulación de la Red de Monitoreo de Lagos de la Región de Los Ríos, elaborado en 2017 por la Dirección General de Aguas (DGA) y el Centro EULA de la Universidad de Concepción, el lago Calafquén mantuvo predominantemente una condición oligotrófica entre 1997 y 2015, característica de lagos con baja concentración de nutrientes y baja productividad de algas, pero ultimamente, se a disparado el crecimiento de algas, desechos en el lago y descuido de este mismo, esto impulso la iniciativa de nuestra Junta De Vecinos Lican Ray Comuna apartir de esta crisis que preocupa a las autoridades vecinales y comunales por lo que depara a nuestro lago a los proximos años, y debido a esta situación, la Junta De Vecinos Lican Ray Comuna a decidido actuar en favor a el cuidado del medio ambiente y la responsabilidad colectiva.
+        </p>
+
+        <p>
+         Este proyecto tiene como finalidad impulsar la fiscalización, hacer conciencia a los turistas y residentes, y, a largo plazo generar medidas y precauciones para cuidar nuestras bondades naturales
+        </p>
+
+        <p>
+            La Junta de Vecinos Lican Ray Comuna sigue impulsando este proyecto para que en el año 2027, se pueda cotizar esta herramienta
+        </p>
+
+    </article>
+
+</main>
+
+
+<!-- =================================
+     PIE DE PÁGINA
+================================= -->
+
+<footer>
+
+    <div class="footer-linea">
+
+        <span>
+            Junta de vecinos lican ray comuna 1997
+        </span>
+
+        <span>
+            74.527.700-4
+        </span>
+
+    </div>
+
+
+    <div class="footer-linea">
+
+        <span>
+            cacique millañanco 315
+        </span>
+
+        <span>
+            Contacto: junta2023vecinos.licanraycomuna@gmail.com
+        </span>
+
+    </div>
+
+
+    <div class="footer-linea">
+
+        <span>
+            +56 9 9226 3238
+        </span>
+
+        <span>
+            <a href="/Productos/">
+                Certificado de residencia
+            </a>
+        </span>
+
+    </div>
+
+
+    <div class="linea-footer"></div>
+
+
+    <div class="footer-abajo">
+
+        © 2026 Junta de Vecinos Lican Ray Comuna 1997 —
+        Ley N° 19.418. Todos los derechos reservados.
+
+    </div>
+
+</footer>
+
+</body>
+</html>
