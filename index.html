@@ -205,8 +205,6 @@ nav a:hover {
     box-shadow: 0 10px 28px rgba(0,0,0,.25);
 }
 
-/* BANDERAS */
-
 .bandera-img {
     width: 35px;
     height: 25px;
@@ -215,10 +213,6 @@ nav a:hover {
     box-shadow: 0 2px 6px rgba(0,0,0,.3);
     flex-shrink: 0;
 }
-
-/* =====================================
-   TRADUCTOR AUTOMÁTICO
-===================================== */
 
 .traductor-contenedor {
     margin: 0 auto 30px;
@@ -1034,7 +1028,6 @@ footer {
         </p>
 
         <!-- TRADUCCIÓN AUTOMÁTICA DE TODA LA PÁGINA -->
-
         <div class="traductor-contenedor">
             <p class="traductor-titulo">Traducir toda la página:</p>
             <div id="google_translate_element"></div>
@@ -1367,27 +1360,95 @@ function googleTranslateElementInit() {
     );
 }
 </script>
-
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<!-- Biblioteca oficial de Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 
+/* =====================================
+   CONEXIÓN CON SUPABASE
+===================================== */
+
+/*
+   Se utiliza la URL base del proyecto.
+   No debe terminar en /rest/v1/.
+*/
+
+const SUPABASE_URL = "https://fucvtlgpxsgbyenzmyjd.supabase.co";
+
+/*
+   Clave pública Publishable.
+   Nunca colocar aquí una clave service_role o secret.
+*/
+
+const SUPABASE_KEY = "sb_publishable_t11WBB2OAQGqMhBc7xxJmA_NrKQHImY";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
 const META_FIRMAS = 100000;
-const CLAVE_CONTADOR = "firmasLagoCalafquen";
-const CLAVE_SESION = "firmaLagoCalafquenSesion";
+const CLAVE_VISITANTE = "licanRayVisitorId";
+const CLAVE_FIRMA_LOCAL = "licanRayYaFirme";
 
 let idiomaActual = "espanol";
+let totalFirmasActual = 0;
 
 
 /* =====================================
-   CONTADOR ANIMADO
+   IDENTIFICADOR ANÓNIMO DEL VISITANTE
 ===================================== */
 
-function actualizarContador() {
+/*
+   Cada navegador obtiene un identificador aleatorio.
+   Supabase impide registrar dos veces el mismo identificador.
 
-    let firmas = Number(localStorage.getItem(CLAVE_CONTADOR)) || 0;
+   Importante: esto no identifica legalmente a una persona.
+   Si borra los datos del navegador, puede generar otro identificador.
+*/
 
-    firmas = Math.max(0, Math.floor(firmas));
+function obtenerIdentificadorVisitante() {
+
+    let visitorId = localStorage.getItem(CLAVE_VISITANTE);
+
+    if (!visitorId) {
+
+        if (window.crypto && typeof window.crypto.randomUUID === "function") {
+
+            visitorId = window.crypto.randomUUID();
+
+        } else {
+
+            visitorId = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c) {
+
+                const r = Math.random() * 16 | 0;
+                const v = c === "x" ? r : (r & 0x3 | 0x8);
+
+                return v.toString(16);
+
+            });
+
+        }
+
+        localStorage.setItem(CLAVE_VISITANTE, visitorId);
+    }
+
+    return visitorId;
+}
+
+
+/* =====================================
+   ANIMAR CONTADOR Y BARRA DE PROGRESO
+===================================== */
+
+function animarContador(firmas) {
+
+    firmas = Math.max(0, Math.floor(Number(firmas) || 0));
+
+    totalFirmasActual = firmas;
 
     const porcentaje = Math.min((firmas / META_FIRMAS) * 100, 100);
 
@@ -1398,15 +1459,12 @@ function actualizarContador() {
     if (!numero) return;
 
     const valorAnterior = Number(numero.dataset.valor || 0);
-
     const duracion = 1100;
     const inicio = performance.now();
 
     function animarNumero(tiempo) {
 
         const progreso = Math.min((tiempo - inicio) / duracion, 1);
-
-        /* Suavizado cúbico */
 
         const suavizado = 1 - Math.pow(1 - progreso, 3);
 
@@ -1417,9 +1475,13 @@ function actualizarContador() {
         numero.textContent = valorActual.toLocaleString("es-CL");
 
         if (progreso < 1) {
+
             requestAnimationFrame(animarNumero);
+
         } else {
+
             numero.textContent = firmas.toLocaleString("es-CL");
+
         }
     }
 
@@ -1428,18 +1490,40 @@ function actualizarContador() {
     numero.dataset.valor = firmas;
 
     if (textoPorcentaje) {
-        textoPorcentaje.textContent =
-            porcentaje.toLocaleString("es-CL", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            }) + "% DE LA META COMPLETADA";
+
+        textoPorcentaje.textContent = porcentaje.toLocaleString("es-CL", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        }) + "% DE LA META COMPLETADA";
+
     }
 
     if (barra) {
+
         requestAnimationFrame(() => {
             barra.style.width = porcentaje + "%";
         });
+
     }
+}
+
+
+/* =====================================
+   CONSULTAR TOTAL DE FIRMAS EN SUPABASE
+===================================== */
+
+async function actualizarContador() {
+
+    const { data, error } = await supabaseClient.rpc("obtener_total_firmas");
+
+    if (error) {
+
+        console.error("No se pudo consultar el contador de Supabase:", error);
+
+        return;
+    }
+
+    animarContador(data);
 }
 
 
@@ -1450,42 +1534,53 @@ function actualizarContador() {
 const mensajesConfirmacion = {
 
     ingles: {
-        exito: "Thank you! Your participation has been registered in this browser session.",
-        repetido: "Your participation has already been registered in this session."
+        exito: "Thank you! Your signature has been registered.",
+        repetido: "Your signature has already been registered on this browser.",
+        error: "We couldn't register your signature. Please try again."
     },
 
     espanol: {
-        exito: "¡Gracias! Tu participación ha sido registrada en esta sesión del navegador.",
-        repetido: "Tu participación ya fue registrada en esta sesión."
+        exito: "¡Gracias! Tu firma ha sido registrada correctamente.",
+        repetido: "Tu firma ya fue registrada desde este navegador.",
+        error: "No pudimos registrar tu firma. Inténtalo nuevamente."
     },
 
     portugues: {
-        exito: "Obrigado! Sua participação foi registrada nesta sessão do navegador.",
-        repetido: "Sua participação já foi registrada nesta sessão."
+        exito: "Obrigado! Sua assinatura foi registrada com sucesso.",
+        repetido: "Sua assinatura já foi registrada neste navegador.",
+        error: "Não foi possível registrar sua assinatura. Tente novamente."
     },
 
     deutsch: {
-        exito: "Vielen Dank! Deine Teilnahme wurde in dieser Browsersitzung registriert.",
-        repetido: "Deine Teilnahme wurde in dieser Sitzung bereits registriert."
+        exito: "Vielen Dank! Deine Unterschrift wurde erfolgreich registriert.",
+        repetido: "Deine Unterschrift wurde in diesem Browser bereits registriert.",
+        error: "Deine Unterschrift konnte nicht registriert werden. Bitte versuche es erneut."
     }
 
 };
 
 
 /* =====================================
-   REGISTRAR FIRMA
+   REGISTRAR FIRMA EN SUPABASE
 ===================================== */
 
-function registrarFirma() {
+async function registrarFirma() {
 
     const mensaje = document.getElementById("mensaje-confirmacion");
     const boton = document.getElementById("boton-firmar");
 
-    if (sessionStorage.getItem(CLAVE_SESION)) {
+    /*
+       Comprobación local para evitar que el mismo navegador
+       vuelva a enviar una firma después de haber firmado.
+    */
+
+    if (localStorage.getItem(CLAVE_FIRMA_LOCAL) === "true") {
 
         if (mensaje) {
+
             mensaje.textContent = mensajesConfirmacion[idiomaActual].repetido;
             mensaje.classList.add("visible");
+
         }
 
         if (boton) boton.disabled = true;
@@ -1493,34 +1588,82 @@ function registrarFirma() {
         return;
     }
 
-    let firmas = Number(localStorage.getItem(CLAVE_CONTADOR)) || 0;
+    if (totalFirmasActual >= META_FIRMAS) {
 
-    if (firmas >= META_FIRMAS) {
         if (mensaje) {
+
             mensaje.textContent = "La meta de firmas ya se ha alcanzado.";
             mensaje.classList.add("visible");
+
         }
+
         return;
     }
 
-    firmas++;
+    if (boton) {
 
-    localStorage.setItem(CLAVE_CONTADOR, firmas);
-    sessionStorage.setItem(CLAVE_SESION, "true");
+        boton.disabled = true;
+        boton.textContent = "REGISTRANDO...";
 
-    actualizarContador();
+    }
 
-    if (boton) boton.disabled = true;
+    try {
 
-    if (mensaje) {
-        mensaje.textContent = mensajesConfirmacion[idiomaActual].exito;
-        mensaje.classList.add("visible");
+        const visitorId = obtenerIdentificadorVisitante();
+
+        const { data, error } = await supabaseClient.rpc("registrar_firma", {
+
+            p_visitor_id: visitorId
+
+        });
+
+        if (error) throw error;
+
+        localStorage.setItem(CLAVE_FIRMA_LOCAL, "true");
+
+        animarContador(data);
+
+        if (mensaje) {
+
+            mensaje.textContent = mensajesConfirmacion[idiomaActual].exito;
+            mensaje.classList.add("visible");
+
+        }
+
+    } catch (error) {
+
+        console.error("Error al registrar la firma:", error);
+
+        if (mensaje) {
+
+            mensaje.textContent = mensajesConfirmacion[idiomaActual].error;
+            mensaje.classList.add("visible");
+
+        }
+
+        if (boton) {
+
+            boton.disabled = false;
+            boton.textContent = textosBoton[idiomaActual];
+
+        }
+
     }
 }
 
 
+const textosBoton = {
+
+    ingles: "PRESS HERE TO SIGN",
+    espanol: "PRESIONE AQUÍ PARA FIRMAR",
+    portugues: "CLIQUE AQUI PARA ASSINAR",
+    deutsch: "HIER UNTERSCHREIBEN"
+
+};
+
+
 /* =====================================
-   CAMBIO DE IDIOMA
+   CAMBIO DE IDIOMA Y MENSAJES DE FIRMA
 ===================================== */
 
 function mostrarMensaje(idioma) {
@@ -1536,12 +1679,11 @@ function mostrarMensaje(idioma) {
                 the button below.
             </p>
 
-            <button id="boton-firmar" class="boton-firmar"
-                    onclick="registrarFirma()">
+            <button id="boton-firmar" class="boton-firmar" onclick="registrarFirma()">
                 PRESS HERE TO SIGN
             </button>
 
-            <div id="mensaje-confirmacion" class="mensaje-confirmacion"></div>
+            <div id="mensaje-confirmacion" class="mensaje-confirmacion" aria-live="polite"></div>
         `,
 
         espanol: `
@@ -1551,12 +1693,11 @@ function mostrarMensaje(idioma) {
                 solo tiene que presionar el botón de abajo.
             </p>
 
-            <button id="boton-firmar" class="boton-firmar"
-                    onclick="registrarFirma()">
+            <button id="boton-firmar" class="boton-firmar" onclick="registrarFirma()">
                 PRESIONE AQUÍ PARA FIRMAR
             </button>
 
-            <div id="mensaje-confirmacion" class="mensaje-confirmacion"></div>
+            <div id="mensaje-confirmacion" class="mensaje-confirmacion" aria-live="polite"></div>
         `,
 
         portugues: `
@@ -1566,12 +1707,11 @@ function mostrarMensaje(idioma) {
                 basta pressionar o botão abaixo.
             </p>
 
-            <button id="boton-firmar" class="boton-firmar"
-                    onclick="registrarFirma()">
+            <button id="boton-firmar" class="boton-firmar" onclick="registrarFirma()">
                 CLIQUE AQUI PARA ASSINAR
             </button>
 
-            <div id="mensaje-confirmacion" class="mensaje-confirmacion"></div>
+            <div id="mensaje-confirmacion" class="mensaje-confirmacion" aria-live="polite"></div>
         `,
 
         deutsch: `
@@ -1581,12 +1721,11 @@ function mostrarMensaje(idioma) {
                 Um zu unterschreiben, klickt einfach auf die Schaltfläche unten.
             </p>
 
-            <button id="boton-firmar" class="boton-firmar"
-                    onclick="registrarFirma()">
+            <button id="boton-firmar" class="boton-firmar" onclick="registrarFirma()">
                 HIER UNTERSCHREIBEN
             </button>
 
-            <div id="mensaje-confirmacion" class="mensaje-confirmacion"></div>
+            <div id="mensaje-confirmacion" class="mensaje-confirmacion" aria-live="polite"></div>
         `
 
     };
@@ -1603,7 +1742,12 @@ function mostrarMensaje(idioma) {
 
     caja.classList.add("visible");
 
-    if (sessionStorage.getItem(CLAVE_SESION)) {
+    /*
+       Si el navegador ya registró una firma,
+       mostrar el estado correspondiente.
+    */
+
+    if (localStorage.getItem(CLAVE_FIRMA_LOCAL) === "true") {
 
         const boton = document.getElementById("boton-firmar");
         const confirmacion = document.getElementById("mensaje-confirmacion");
@@ -1611,10 +1755,14 @@ function mostrarMensaje(idioma) {
         if (boton) boton.disabled = true;
 
         if (confirmacion) {
+
             confirmacion.textContent = mensajesConfirmacion[idioma].repetido;
             confirmacion.classList.add("visible");
+
         }
+
     }
+
 }
 
 
@@ -1628,6 +1776,7 @@ function abrirFoto(url) {
     const imagen = document.getElementById("imagen-ampliada");
 
     imagen.src = url;
+
     visor.classList.add("activo");
 
     document.body.style.overflow = "hidden";
@@ -1635,9 +1784,7 @@ function abrirFoto(url) {
 
 function cerrarFoto(event) {
 
-    if (event && event.target.id === "imagen-ampliada") {
-        return;
-    }
+    if (event && event.target.id === "imagen-ampliada") return;
 
     const visor = document.getElementById("visor");
 
@@ -1650,12 +1797,22 @@ function cerrarFoto(event) {
 
 
 /* =====================================
-   ANIMACIONES AL DESPLAZARSE
+   INICIALIZACIÓN Y ACTUALIZACIÓN
 ===================================== */
 
 document.addEventListener("DOMContentLoaded", function() {
 
+    /* Consultar el contador compartido al abrir la página. */
     actualizarContador();
+
+    /* Actualizar cada 30 segundos para reflejar firmas de otros visitantes. */
+    window.setInterval(actualizarContador, 30000);
+
+    /* Actualizar al volver a la pestaña. */
+    window.addEventListener("focus", actualizarContador);
+
+
+    /* Animaciones de aparición al desplazarse. */
 
     const bloques = document.querySelectorAll(".bloque");
 
@@ -1670,13 +1827,12 @@ document.addEventListener("DOMContentLoaded", function() {
                     entry.target.classList.add("visible");
 
                     observer.unobserve(entry.target);
+
                 }
 
             });
 
-        }, {
-            threshold: 0.12
-        });
+        }, { threshold: 0.12 });
 
         bloques.forEach(bloque => observer.observe(bloque));
 
@@ -1689,13 +1845,11 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 
-/* Cerrar visor con tecla ESC */
+/* Cerrar visor de fotografías con Escape. */
 
 document.addEventListener("keydown", function(event) {
 
-    if (event.key === "Escape") {
-        cerrarFoto();
-    }
+    if (event.key === "Escape") cerrarFoto();
 
 });
 
