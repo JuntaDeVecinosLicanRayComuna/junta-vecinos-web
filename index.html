@@ -174,7 +174,7 @@ nav a:hover {
 
 .idiomas-botones {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 16px;
     max-width: 1000px;
     margin: auto;
@@ -1055,6 +1055,11 @@ footer {
                 DEUTSCH
             </button>
 
+            <button class="idioma-boton" onclick="mostrarMensaje('frances')">
+                <img class="bandera-img" src="https://flagcdn.com/w80/fr.png" alt="Bandera de Francia">
+                FRANÇAIS
+            </button>
+
         </div>
 
         <div id="mensaje-idioma" class="mensaje-idioma" aria-live="polite"></div>
@@ -1555,6 +1560,12 @@ const mensajesConfirmacion = {
         exito: "Vielen Dank! Deine Unterschrift wurde erfolgreich registriert.",
         repetido: "Deine Unterschrift wurde in diesem Browser bereits registriert.",
         error: "Deine Unterschrift konnte nicht registriert werden. Bitte versuche es erneut."
+    },
+
+    frances: {
+        exito: "Merci ! Votre signature a été enregistrée avec succès.",
+        repetido: "Votre signature a déjà été enregistrée depuis ce navigateur.",
+        error: "Nous n'avons pas pu enregistrer votre signature. Veuillez réessayer."
     }
 
 };
@@ -1657,7 +1668,8 @@ const textosBoton = {
     ingles: "PRESS HERE TO SIGN",
     espanol: "PRESIONE AQUÍ PARA FIRMAR",
     portugues: "CLIQUE AQUI PARA ASSINAR",
-    deutsch: "HIER UNTERSCHREIBEN"
+    deutsch: "HIER UNTERSCHREIBEN",
+    frances: "SIGNER ICI"
 
 };
 
@@ -1723,6 +1735,20 @@ function mostrarMensaje(idioma) {
 
             <button id="boton-firmar" class="boton-firmar" onclick="registrarFirma()">
                 HIER UNTERSCHREIBEN
+            </button>
+
+            <div id="mensaje-confirmacion" class="mensaje-confirmacion" aria-live="polite"></div>
+        `,
+
+        frances: `
+            <p>
+                Citoyens du monde, nous vous invitons à signer numériquement
+                notre campagne pour protéger le lac Calafquén. Pour signer,
+                il vous suffit d'appuyer sur le bouton ci-dessous.
+            </p>
+
+            <button id="boton-firmar" class="boton-firmar" onclick="registrarFirma()">
+                SIGNER ICI
             </button>
 
             <div id="mensaje-confirmacion" class="mensaje-confirmacion" aria-live="polite"></div>
